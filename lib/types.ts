@@ -23,6 +23,10 @@ export interface Project {
   isDemo?: boolean;
   demoNote?: string;
   statusBadge?: string;
+  impact?: string;
+  ownership?: string;
+  featured?: boolean;
+  galleryLayout?: "grid" | "vertical";
 }
 
 export interface ExperienceMetric {
@@ -77,4 +81,18 @@ export interface SkillCategory {
     icon?: string;
     level?: string;
   }[];
+}
+
+export interface Testimonial {
+  id: string;
+  author: string;
+  roleEn: string;
+  roleTh: string;
+  rating: number;
+  dateEn: string;
+  dateTh: string;
+  quoteEn: string;
+  quoteTh: string;
+  projectSlug?: string;
+  sourceUrl: string;
 }
