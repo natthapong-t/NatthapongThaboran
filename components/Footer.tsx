@@ -1,8 +1,8 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
-import { ArrowUp, Heart } from "lucide-react";
+import Image from "next/image";
+import { ArrowUp } from "lucide-react";
 import { PERSONAL_INFO } from "@/data/portfolio-data";
 import { useLanguage } from "@/context/LanguageContext";
 import { getLocalizedPersonalInfo } from "@/data/translations";
@@ -19,15 +19,15 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
         <div className="flex items-center gap-2">
           <div className="w-6 h-6 rounded-full border border-primary p-0.5 overflow-hidden">
-            <img
+            <Image
               src={PERSONAL_INFO.avatar}
               alt={info.name}
+              width={24}
+              height={24}
               className="w-full h-full object-cover rounded-full"
             />
           </div>
-          <span className="font-semibold text-zinc-800">
-            {info.name}
-          </span>
+          <span className="font-semibold text-zinc-800">{info.name}</span>
           <span>© {new Date().getFullYear()}</span>
         </div>
 

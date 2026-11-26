@@ -2,9 +2,11 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, MapPin, Database } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight, MapPin, Database, FileText } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { getLocalizedPersonalInfo, UI_TRANSLATIONS } from "@/data/translations";
+import { trackEvent } from "@/lib/analytics";
 
 export default function HeroSection() {
   const { language } = useLanguage();
@@ -24,10 +26,14 @@ export default function HeroSection() {
           {/* Tags */}
           <div className="flex items-center gap-2 flex-wrap">
             <div className="inline-flex gap-2 px-3 py-1 rounded-full border backdrop-blur-md w-fit bg-primary/10 border-primary/20 text-primary">
-              <span className="text-xs font-mono font-medium">{t.hero.devTag}</span>
+              <span className="text-xs font-mono font-medium">
+                {t.hero.devTag}
+              </span>
             </div>
             <div className="inline-flex gap-2 px-3 py-1 rounded-full border border-zinc-200 bg-zinc-50 backdrop-blur-md w-fit">
-              <span className="text-xs font-mono text-zinc-600">{t.hero.designerTag}</span>
+              <span className="text-xs font-mono text-zinc-600">
+                {t.hero.designerTag}
+              </span>
             </div>
           </div>
 
@@ -37,7 +43,7 @@ export default function HeroSection() {
             <span className="text-primary">{info.headlineAccent}</span>
           </h1>
 
-          {/* Short Bio directly reflecting CV */}
+          {/* Short Bio */}
           <p className="text-zinc-600 text-base sm:text-lg max-w-xl font-light leading-relaxed">
             {info.shortBio}
           </p>
@@ -45,22 +51,27 @@ export default function HeroSection() {
 
         {/* Action CTAs */}
         <div className="z-10 flex flex-wrap gap-4 mt-8">
-          <a
-            href={info.fastworkUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group relative inline-flex h-12 items-center justify-center overflow-hidden rounded-xl bg-primary px-8 font-medium text-white transition-all duration-300 hover:bg-primary-hover shadow-xs cursor-pointer"
-          >
-            <span className="mr-2">{t.hero.hireCta}</span>
-            <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-          </a>
-
           <Link
             href="#projects"
-            className="inline-flex h-12 items-center justify-center rounded-xl border border-zinc-200 bg-white px-8 font-medium text-zinc-900 transition-colors hover:bg-zinc-50 shadow-xs"
+            onClick={() =>
+              trackEvent("click_view_projects", { location: "hero" })
+            }
+            className="group relative inline-flex h-12 items-center justify-center overflow-hidden rounded-xl bg-primary px-8 font-medium text-white transition-all duration-300 hover:bg-primary-hover shadow-xs cursor-pointer"
           >
-            {t.hero.viewProjects}
+            <span className="mr-2">{t.hero.viewProjects}</span>
+            <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
           </Link>
+
+          <a
+            href={info.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackEvent("view_resume", { location: "hero" })}
+            className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-zinc-200 bg-white px-7 font-medium text-zinc-900 transition-colors hover:bg-zinc-50 shadow-xs cursor-pointer"
+          >
+            <FileText className="w-4 h-4 text-primary" />
+            <span>{t.hero.resumeCta}</span>
+          </a>
         </div>
 
         {/* Ambient radial blur */}
@@ -77,9 +88,12 @@ export default function HeroSection() {
 
         <div className="mt-4 flex flex-col items-center justify-center text-center">
           <div className="w-32 h-32 rounded-full border-2 border-primary/40 p-1 mb-3 shadow-xs bg-white">
-            <img
+            <Image
               src={info.avatar}
               alt={info.name}
+              width={128}
+              height={128}
+              preload
               className="w-full h-full object-cover rounded-full"
             />
           </div>
@@ -121,6 +135,10 @@ export default function HeroSection() {
             </div>
           ))}
         </div>
+
+        <p className="text-[11px] text-zinc-500 pt-4 mt-4 border-t border-zinc-100 leading-relaxed">
+          {t.hero.availabilityNote}
+        </p>
       </div>
     </section>
   );

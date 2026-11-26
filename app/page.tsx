@@ -3,6 +3,7 @@ import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import ExperienceSection from "@/components/ExperienceSection";
 import StackSection from "@/components/StackSection";
+import TestimonialsSection from "@/components/TestimonialsSection";
 import ProjectsSection from "@/components/ProjectsSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
@@ -18,16 +19,19 @@ export default function Home() {
         {/* 1. Hero Bento Grid */}
         <HeroSection />
 
-        {/* 2. Work Experience */}
-        <ExperienceSection />
-
-        {/* 3. Technical Arsenal / Stack */}
-        <StackSection />
-
-        {/* 4. Featured Projects */}
+        {/* 2. Featured Projects */}
         <ProjectsSection />
 
-        {/* 5. Contact CTA */}
+        {/* 3. Work Experience */}
+        <ExperienceSection />
+
+        {/* 4. Technical Arsenal / Stack */}
+        <StackSection />
+
+        {/* 5. Client Testimonials */}
+        <TestimonialsSection />
+
+        {/* 6. Contact CTA */}
         <ContactSection />
       </main>
 

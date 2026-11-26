@@ -2,7 +2,8 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { Menu, X, ArrowUpRight, ChevronRight } from "lucide-react";
+import Image from "next/image";
+import { Menu, X, ArrowRight, ChevronRight } from "lucide-react";
 import { PERSONAL_INFO } from "@/data/portfolio-data";
 import { useLanguage } from "@/context/LanguageContext";
 import { getLocalizedPersonalInfo, UI_TRANSLATIONS } from "@/data/translations";
@@ -24,9 +25,9 @@ export default function Navbar() {
 
   const navLinks = [
     { name: t.nav.home, href: "/#" },
+    { name: t.nav.projects, href: "/#projects" },
     { name: t.nav.work, href: "/#work" },
     { name: t.nav.stack, href: "/#stack" },
-    { name: t.nav.projects, href: "/#projects" },
     { name: t.nav.contact, href: "/#contact" },
   ];
 
@@ -40,15 +41,17 @@ export default function Navbar() {
         {/* Brand / Logo */}
         <Link href="/" className="flex items-center gap-2.5 group cursor-pointer">
           <div className="w-8 h-8 rounded-full border border-primary p-0.5 overflow-hidden transition-transform duration-300 group-hover:scale-105 shrink-0">
-            <img
+            <Image
               src={PERSONAL_INFO.avatar}
               alt={PERSONAL_INFO.name}
+              width={32}
+              height={32}
               className="w-full h-full object-cover rounded-full"
             />
           </div>
           <span className="font-bold text-base sm:text-lg tracking-tight text-zinc-800">
             {language === "th" ? "ณัฐพงษ์" : info.name.split(" ")[0]}
-            <span className="font-normal text-zinc-500 text-sm sm:text-base ml-1">
+            <span className="font-normal text-zinc-500 text-sm sm:text-base ml-1 hidden sm:inline">
               {t.nav.portfolioSuffix}
             </span>
           </span>
@@ -67,8 +70,8 @@ export default function Navbar() {
           ))}
         </div>
 
-        {/* Right Action: Language Toggle & Hire CTA */}
-        <div className="flex items-center gap-2.5 sm:gap-3">
+        {/* Right Action: Language Toggle & Contact CTA */}
+        <div className="flex items-center gap-2 sm:gap-3">
           {/* Language Toggle Switch */}
           <div className="flex items-center bg-zinc-100/90 backdrop-blur-md p-0.5 rounded-xl border border-zinc-200 text-xs font-semibold">
             <button
@@ -95,24 +98,27 @@ export default function Navbar() {
             </button>
           </div>
 
-          {/* Hire Button */}
-          <a
-            href={PERSONAL_INFO.fastworkUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-primary hover:bg-primary-hover text-white font-bold text-xs sm:text-sm px-3.5 sm:px-5 py-2 rounded-xl transition-colors shadow-2xs cursor-pointer inline-flex items-center gap-1.5"
+          {/* Contact CTA Button */}
+          <Link
+            href="/#contact"
+            className="hidden sm:inline-flex bg-primary hover:bg-primary-hover text-white font-bold text-xs sm:text-sm px-4 sm:px-5 py-2 rounded-xl transition-colors shadow-2xs cursor-pointer items-center gap-1.5"
           >
-            <span>{t.nav.hire}</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </a>
+            <span>{t.nav.contactCta}</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile Menu Button with visible text label */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden text-zinc-800 p-2 hover:bg-zinc-100 rounded-full transition-colors cursor-pointer"
+            className="md:hidden inline-flex items-center gap-1.5 text-zinc-800 px-3 py-1.5 bg-zinc-100/90 border border-zinc-200 hover:bg-zinc-200/70 rounded-xl transition-colors cursor-pointer text-xs font-semibold"
             aria-label="Toggle Menu"
           >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileMenuOpen ? (
+              <X className="w-4 h-4" />
+            ) : (
+              <Menu className="w-4 h-4" />
+            )}
+            <span>{t.nav.menu}</span>
           </button>
         </div>
       </div>
@@ -134,7 +140,9 @@ export default function Navbar() {
 
           {/* Mobile Language Row */}
           <div className="flex items-center justify-between py-2 border-b border-zinc-100">
-            <span className="text-sm font-medium text-zinc-600">Language / ภาษา</span>
+            <span className="text-sm font-medium text-zinc-600">
+              Language / ภาษา
+            </span>
             <div className="flex items-center bg-zinc-100 p-0.5 rounded-xl border border-zinc-200 text-xs font-semibold">
               <button
                 onClick={() => setLanguage("th")}
@@ -159,14 +167,13 @@ export default function Navbar() {
             </div>
           </div>
 
-          <a
-            href={PERSONAL_INFO.fastworkUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/#contact"
+            onClick={() => setMobileMenuOpen(false)}
             className="mt-2 text-center bg-primary hover:bg-primary-hover text-white font-bold py-2.5 rounded-xl transition-colors text-sm"
           >
-            {t.nav.hire}
-          </a>
+            {t.nav.contactCta}
+          </Link>
         </div>
       )}
     </nav>
