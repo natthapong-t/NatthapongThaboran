@@ -27,14 +27,16 @@ const notoSansThai = Noto_Sans_Thai({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://natthapong-thaboran.vercel.app"),
   title: "Natthapong Thaboran — Software Developer & UX/UI Designer",
   description:
-    "Portfolio of Natthapong Thaboran (Ton) - Software Developer & UX/UI Designer based in Bangkok, Thailand. Crafting clean, usable digital experiences with Next.js, React, Flutter, and Figma.",
+    "Portfolio of Natthapong Thaboran (Ton) - Software Developer & UX/UI Designer based in Bangkok, Thailand. Crafting clean, usable digital experiences with Next.js, React, Flutter, .NET Core, and Figma.",
   keywords: [
     "Natthapong Thaboran",
     "ณัฐพงษ์ ทาโบราณ",
-    "Frontend Developer",
     "Software Developer",
+    "Full-Stack Developer",
+    "Frontend Developer",
     "UX/UI Designer",
     "Bangkok Thailand",
     "Next.js Portfolio",
@@ -44,11 +46,13 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Natthapong Thaboran", url: "https://github.com/natthapong-t" }],
   openGraph: {
-    title: "Natthapong Thaboran — Portfolio",
+    url: "https://natthapong-thaboran.vercel.app",
+    title: "Natthapong Thaboran — Software Developer & UX/UI Designer",
     description:
-      "Crafting clean, usable digital experiences with Next.js, React, Flutter, and Figma.",
+      "Crafting clean, usable digital experiences with Next.js, React, Flutter, .NET Core, and Figma.",
     type: "website",
     locale: "th_TH",
+    images: ["/me.jpg"],
   },
   icons: {
     icon: "/me.jpg",
