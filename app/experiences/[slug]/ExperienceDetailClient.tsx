@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
 import { getExperienceDuration } from "@/lib/duration";
@@ -41,13 +42,13 @@ const SKILL_ICONS: Record<string, string> = {
   "Auto Layout": "https://skillicons.dev/icons?theme=light&i=figma",
   "Wireframing": "https://cdn.simpleicons.org/framer/0055FF",
   "Prototyping": "https://skillicons.dev/icons?theme=light&i=figma",
-  "User Interviews": "https://cdn.simpleicons.org/googlemeet/00897B",
-  "A/B Testing": "https://cdn.simpleicons.org/postman/FF6C37",
 };
 
 const METRIC_LABELS_TH: Record<string, string> = {
   "EMPLOYEES SERVED": "จำนวนผู้ใช้งานในองค์กร",
   "COMPLETED ORDERS": "งานที่ส่งมอบสำเร็จ",
+  "REPEAT HIRES": "กลับมาจ้างซ้ำ",
+  "COMPLETION RATE": "อัตราความสำเร็จ",
   "CLIENT RATING (13 REVIEWS)": "คะแนนรีวิวจากลูกค้า (13 รีวิว)",
   "TOTAL CLIENTS": "ลูกค้าทั้งหมด",
   "DELIVERABLES": "ผลงานที่ส่งมอบ",
@@ -78,7 +79,11 @@ export default function ExperienceDetailClient({ slug }: { slug: string }) {
         ? "งานประจำ"
         : exp.jobType === "Freelance"
         ? "ฟรีแลนซ์"
+        : exp.jobType === "Co-Op"
+        ? "ฝึกงาน & สหกิจศึกษา"
         : exp.jobType
+      : exp.jobType === "Co-Op"
+      ? "Internship & Co-op"
       : exp.jobType;
 
   const localizedDate =
@@ -190,9 +195,12 @@ export default function ExperienceDetailClient({ slug }: { slug: string }) {
               {/* Logo & Verified Badge */}
               <div className="flex items-start justify-between mb-5 relative z-10">
                 <div className="w-14 h-14 rounded-2xl p-1 bg-white border border-zinc-200 overflow-hidden shadow-2xs flex items-center justify-center">
-                  <img
+                  <Image
                     src={exp.image}
                     alt={exp.company}
+                    width={56}
+                    height={56}
+                    preload
                     className="w-full h-full object-cover rounded-xl"
                   />
                 </div>
@@ -265,11 +273,13 @@ export default function ExperienceDetailClient({ slug }: { slug: string }) {
                         className="rounded-lg bg-zinc-50 border border-zinc-200/80 text-xs font-medium text-zinc-700 px-2.5 py-1.5 flex items-center gap-1.5 shadow-3xs"
                       >
                         {icon ? (
-                          <img
+                          <Image
                             src={icon}
                             alt={skill}
+                            width={14}
+                            height={14}
+                            unoptimized
                             className="w-3.5 h-3.5 object-contain"
-                            loading="lazy"
                           />
                         ) : null}
                         <span>{skill}</span>

@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -18,7 +19,16 @@ export default function ExperiencesPage() {
     { key: "All", label: t.experienceDetail.filterAll },
     { key: "Full-time", label: t.experienceDetail.filterFullTime },
     { key: "Freelance", label: t.experienceDetail.filterFreelance },
+    { key: "Co-Op", label: t.experienceDetail.filterCoOp },
   ];
+
+  const getLocalizedJobType = (jobType: string) => {
+    if (jobType === "Co-Op") return t.work.coOpBadge;
+    if (jobType === "Freelance") {
+      return language === "th" ? "ฟรีแลนซ์" : "Freelance";
+    }
+    return language === "th" ? "งานประจำ" : "Full-time";
+  };
 
   const filteredExperiences =
     selectedType === "All"
@@ -89,21 +99,28 @@ export default function ExperiencesPage() {
               <div>
                 <div className="flex justify-between items-start flex-wrap gap-2 mb-6">
                   <div className="h-12 w-12 rounded-xl p-1 bg-zinc-50 border border-zinc-200 overflow-hidden shrink-0 shadow-2xs">
-                    <img
+                    <Image
                       src={job.image}
                       alt={job.company}
+                      width={48}
+                      height={48}
                       className="w-full h-full object-cover rounded-lg"
                     />
                   </div>
-                  <span
-                    className={`text-xs font-mono px-2.5 py-1 rounded-md shrink-0 ${
-                      job.isCurrent
-                        ? "bg-primary text-white font-medium"
-                        : "text-zinc-500 bg-zinc-100 border border-zinc-200"
-                    }`}
-                  >
-                    {job.isCurrent ? t.work.current : job.date}
-                  </span>
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="text-xs font-mono px-2.5 py-1 rounded-md text-zinc-600 bg-zinc-100 border border-zinc-200">
+                      {getLocalizedJobType(job.jobType)}
+                    </span>
+                    <span
+                      className={`text-xs font-mono px-2.5 py-1 rounded-md shrink-0 ${
+                        job.isCurrent
+                          ? "bg-primary text-white font-medium"
+                          : "text-zinc-500 bg-zinc-100 border border-zinc-200"
+                      }`}
+                    >
+                      {job.isCurrent ? t.work.current : job.date}
+                    </span>
+                  </div>
                 </div>
 
                 <h3 className="text-xl font-bold text-zinc-900 mb-1 group-hover:text-primary transition-colors flex items-center justify-between">

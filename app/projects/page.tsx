@@ -2,12 +2,15 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { getStatusBadgeTone } from "@/components/ProjectsSection";
 import { useLanguage } from "@/context/LanguageContext";
 import { PROJECTS } from "@/data/portfolio-data";
 import { getLocalizedProjects, UI_TRANSLATIONS } from "@/data/translations";
+import { trackEvent } from "@/lib/analytics";
 
 export default function ProjectsPage() {
   const [activeFilter, setActiveFilter] = useState<string>("All");
@@ -18,8 +21,9 @@ export default function ProjectsPage() {
   const categories = [
     { key: "All", label: t.projects.filterAll },
     { key: "Web Development", label: t.projects.filterWebDev },
-    { key: "Web Design", label: t.projects.filterWebDesign },
     { key: "Mobile Application", label: t.projects.filterMobileApp },
+    { key: "UX/UI Case Study", label: t.projects.filterUxCaseStudy },
+    { key: "Web Design", label: t.projects.filterWebDesign },
   ];
 
   const filteredProjects =
@@ -61,8 +65,8 @@ export default function ProjectsPage() {
           </h1>
           <p className="text-zinc-600 text-base md:text-lg max-w-2xl font-light leading-relaxed pt-2">
             {language === "th"
-              ? "รวมผลงานและระบบที่เคยพัฒนาและออกแบบ ทั้งเว็บแอปพลิเคชัน แอปพลิเคชันมือถือ และระบบสำหรับองค์กร"
-              : "A complete list of projects I've worked on over the years, covering web platforms, mobile apps, and design systems."}
+              ? "รวมผลงานและระบบที่เคยพัฒนาและออกแบบ ทั้งเว็บแอปพลิเคชัน แอปพลิเคชันมือถือ ระบบองค์กร และงาน UX/UI Case Study"
+              : "A complete list of projects I've worked on over the years, covering web platforms, mobile apps, UX research case studies, and design systems."}
           </p>
         </div>
 
@@ -83,63 +87,82 @@ export default function ProjectsPage() {
           ))}
         </div>
 
-        {/* Grid of Projects */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredProjects.map((project) => (
-            <Link
-              key={project.slug}
-              href={`/projects/${project.slug}`}
-              className="bento-card rounded-2xl group relative bg-white p-6 flex flex-col h-full hover:shadow-lg transition-all duration-300"
-              aria-label={`Open ${project.title}`}
-            >
-              {/* Top thumbnail */}
-              <div className="h-16 rounded-md overflow-hidden flex items-center">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="h-full object-contain w-auto rounded-md"
-                  loading="lazy"
-                />
-              </div>
+        {/* 2-Column Grid of Projects */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {filteredProjects.map((project, idx) => {
+            const badge =
+              project.statusBadge || (language === "th" ? "ใช้งานจริง" : "Live");
+            const tone = getStatusBadgeTone(badge);
 
-              {/* Top-right open icon */}
-              <span className="text-zinc-400 group-hover:text-primary transition-colors shrink-0 absolute top-6 right-6">
-                <ArrowUpRight className="w-5 h-5" />
-              </span>
+            return (
+              <Link
+                key={project.slug}
+                href={`/projects/${project.slug}`}
+                onClick={() =>
+                  trackEvent("open_project", {
+                    slug: project.slug,
+                    location: "projects_page",
+                  })
+                }
+                className="bento-card rounded-2xl group relative bg-white p-6 flex flex-col h-full hover:shadow-lg transition-all duration-300"
+                aria-label={`Open ${project.title}`}
+              >
+                {/* Framed 16:10 UI Preview */}
+                <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden border border-zinc-200/80 bg-zinc-50 mb-5">
+                  <Image
+                    src={project.image}
+                    alt={project.title}
+                    fill
+                    preload={idx < 2}
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+                  />
+                </div>
 
-              {/* Title */}
-              <div className="flex items-start justify-between gap-4 mt-4 mb-2">
-                <h3 className="text-2xl font-bold text-zinc-900 group-hover:text-primary transition-colors">
-                  {project.title}
-                </h3>
-              </div>
+                {/* Title & Arrow */}
+                <div className="flex items-start justify-between gap-4 mb-1.5">
+                  <h3 className="text-2xl font-bold text-zinc-900 group-hover:text-primary transition-colors">
+                    {project.title}
+                  </h3>
+                  <span className="text-zinc-400 group-hover:text-primary transition-colors shrink-0 mt-1">
+                    <ArrowUpRight className="w-5 h-5" />
+                  </span>
+                </div>
 
-              {/* Concise Tagline */}
-              <div className="text-zinc-600 text-sm leading-relaxed mb-6 line-clamp-3">
-                {project.summary}
-              </div>
+                {/* Impact Highlight */}
+                {project.impact && (
+                  <p className="text-xs font-medium text-primary mb-2.5">
+                    {project.impact}
+                  </p>
+                )}
 
-              {/* Bottom Status & Platform pills */}
-              <div className="mt-auto pt-4 border-t border-zinc-100">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3 w-full">
-                    <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full border backdrop-blur-md w-fit bg-primary/10 border-primary/20">
-                      <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
-                      <span className="text-xs font-mono font-medium text-primary">
-                        {project.statusBadge || (language === "th" ? "ใช้งานจริง" : "Live")}
+                {/* Concise Summary */}
+                <div className="text-zinc-600 text-sm leading-relaxed mb-6 line-clamp-3">
+                  {project.summary}
+                </div>
+
+                {/* Bottom Status & Category pills */}
+                <div className="mt-auto pt-4 border-t border-zinc-100">
+                  <div className="flex items-center justify-between gap-3">
+                    <span
+                      className={`inline-flex items-center gap-2 px-3 py-1 rounded-full border w-fit ${tone.container}`}
+                    >
+                      <span
+                        className={`relative inline-flex rounded-full h-2 w-2 ${tone.dot}`}
+                      ></span>
+                      <span className="text-xs font-mono font-medium">
+                        {badge}
                       </span>
                     </span>
-
-                    <div className="flex-1"></div>
 
                     <span className="text-xs px-2.5 py-1 rounded transition-colors bg-zinc-100 text-zinc-600 border border-zinc-200/60 font-mono">
                       {project.category}
                     </span>
                   </div>
                 </div>
-              </div>
-            </Link>
-          ))}
+              </Link>
+            );
+          })}
         </div>
       </main>
 
