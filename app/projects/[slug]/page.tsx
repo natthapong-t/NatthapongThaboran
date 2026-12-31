@@ -1,46 +1,39 @@
 import { notFound } from "next/navigation";
-import { PROJECTS } from "@/data/portfolio-data";
+import { PROJECTS } from "@/data/projects";
+import { CASE_STUDIES } from "@/data/case-studies";
 import ProjectDetailClient from "./ProjectDetailClient";
 
 export const dynamicParams = false;
 
-export async function generateStaticParams() {
-  return PROJECTS.map((project) => ({
-    slug: project.slug,
-  }));
+export function generateStaticParams() {
+  return PROJECTS.map(({ slug }) => ({ slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+type Props = { params: Promise<{ slug: string }> };
+
+async function getProject({ params }: Props) {
   const { slug } = await params;
-  const project = PROJECTS.find((p) => p.slug === slug);
+  const project = PROJECTS.find((item) => item.slug === slug);
+  if (!project) notFound();
+  return project;
+}
 
-  if (!project) {
-    return {
-      title: "Project Not Found",
-    };
-  }
-
+export async function generateMetadata(props: Props) {
+  const project = await getProject(props);
+  const title = project.title.en;
+  const description = project.summary.en;
   return {
-    title: `${project.title} — Natthapong Thaboran`,
-    description: project.summary,
+    title,
+    description,
+    openGraph: {
+      title, description,
+      url: `/projects/${project.slug}`,
+      images: [project.cover ?? "/me.jpg"],
+    },
   };
 }
 
-export default async function ProjectPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
-  const { slug } = await params;
-  const project = PROJECTS.find((p) => p.slug === slug);
-
-  if (!project) {
-    notFound();
-  }
-
-  return <ProjectDetailClient slug={slug} />;
+export default async function ProjectPage(props: Props) {
+  const project = await getProject(props);
+  return <ProjectDetailClient slug={project.slug} story={CASE_STUDIES[project.slug]} />;
 }

@@ -1,0 +1,152 @@
+/* Intro */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 32%;
+  grid-template-areas: "copy portrait" "copy location";
+  column-gap: 18px;
+  align-items: center;
+  padding-block: clamp(60px, 6.2vw, 88px) clamp(60px, 6.2vw, 88px);
+}
+.hero-copy { grid-area: copy }
+.hero h1 { font-size: clamp(2.5rem, 5.35vw, 4.25rem); line-height: 1.12 }
+.hero h1:lang(th) { font-size: clamp(2.5rem, 5vw, 4.1rem); line-height: 1.35 }
+.role { margin-top: 10px; font: 600 clamp(1.17rem, 1.9vw, 1.47rem)/1.45 var(--display); letter-spacing: -.02em; color: var(--accent) }
+.intro { margin-top: 22px; color: var(--body); max-width: 56ch; font-size: clamp(1.04rem, 1.4vw, 1.16rem); line-height: 1.7 }
+.intro:lang(th) { line-height: 1.82; max-width: 51ch }
+.actions { margin-top: 30px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap }
+.portrait {
+  grid-area: portrait;
+  justify-self: center;
+  align-self: end;
+  position: relative;
+  margin-right: 12%;
+  width: min(66%, 235px);
+}
+.portrait img { width: 100%; border-radius: 50% }
+.signature, .rays { position: absolute; color: var(--accent); height: auto }
+.signature { width: 43%; left: 89%; top: -8%; transform: rotate(-7deg) }
+.rays { width: 18%; left: -6%; top: 3%; transform: rotate(12deg) }
+.location {
+  grid-area: location;
+  justify-self: center;
+  align-self: start;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 16px 12% 0 0;
+  font-size: .88rem;
+  color: var(--muted);
+}
+
+/* Work and background */
+.home-section { padding-top: 42px; border-top: 1px solid var(--line); margin-bottom: 84px }
+.section-heading { display: flex; justify-content: space-between; align-items: center; gap: 8px 20px; margin-bottom: 28px; flex-wrap: wrap }
+.jobs { border-bottom: 1px solid var(--line) }
+.job {
+  display: grid;
+  grid-template-columns: auto minmax(170px, .8fr) 1.6fr auto auto;
+  gap: 22px;
+  align-items: center;
+  padding: 24px 2px;
+  border-top: 1px solid var(--line);
+}
+.company-logo { width: 50px; height: 50px; object-fit: cover; border: 1px solid var(--line); border-radius: 11px }
+.job-company :is(h2,h3) { font-size: 1.22rem; font-weight: 650; line-height: 1.35 }
+.job-company span, .job-dates, .job .summary { font-size: .9rem; color: var(--muted) }
+.job-role > p:first-child { color: var(--body); font-weight: 500 }
+.job-dates { font-variant-numeric: tabular-nums }
+.job svg { color: var(--muted) }
+.job:hover :is(h2, h3, svg) { color: var(--accent); text-decoration: underline; text-underline-offset: 4px }
+.background-section, .reviews, .contact-options { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 90px) }
+.skills, .education { margin-top: 28px; color: var(--body); font-size: .96rem }
+.skills > div { display: grid; grid-template-columns: 26% 1fr; gap: 10px; padding-block: 11px }
+.skills > div:first-child { padding-top: 0 }
+.skills dt, .education h3 { color: var(--ink); font: 600 1rem/1.6 var(--font-inter), var(--font-noto-sans-thai), sans-serif; letter-spacing: 0 }
+.education > div + div { margin-top: 26px }
+.education .text-link { font-size: 1rem; min-height: 0 }
+.education p { margin-top: 5px }
+
+/* Reviews and contact */
+.review-stats { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 32px; color: var(--body); font-size: .95rem }
+.review-stats span { display: inline-flex; align-items: center; gap: 7px }
+.review-stats span + span { border-left: 1px solid var(--line); padding-left: 16px }
+.review blockquote { font-size: clamp(1.16rem, 1.7vw, 1.36rem); line-height: 1.65; letter-spacing: -.014em; text-wrap: pretty }
+.review figcaption { margin-top: 20px; color: var(--muted); font-size: .92rem }
+.review figcaption p { margin-top: 2px }
+.review .text-link { margin-top: 6px }
+.contact { background: #142956; color: #e6ecfb; padding-block: clamp(50px, 6vw, 80px) }
+.contact h2, .contact h3 { color: white }
+.email-row { display: flex; align-items: center; gap: 16px; position: relative; margin-block: 16px 52px }
+.email-row a {
+  font: 600 clamp(1.25rem, 4.2vw, 3.375rem)/1.25 var(--display);
+  letter-spacing: -.045em;
+  color: white;
+  overflow-wrap: anywhere;
+}
+.email-row a:hover { text-decoration: underline; text-underline-offset: .15em; text-decoration-thickness: 2px }
+.email-row button { border: 1px solid #7f90b5; border-radius: 8px; display: grid; place-items: center; width: 42px; height: 42px; flex: none }
+.email-row button:hover { background: #2a457a }
+.copy-result { position: absolute; top: calc(100% + 5px); font-size: .85rem; color: white }
+.contact-options { border-top: 1px solid #43557a; padding-top: 36px }
+.contact-options > div { display: flex; flex-direction: column }
+.contact-options p { margin-block: 10px 18px; max-width: 48ch; flex: 1 }
+.contact-links { display: flex; gap: 6px 20px; flex-wrap: wrap }
+.contact .text-link { color: white; font-size: .93rem }
+.contact :focus-visible { outline-color: white }
+
+@media (min-width: 761px) and (max-height: 800px) {
+  .hero { padding-block: 54px }
+  .home-section#projects { padding-top: 32px }
+}
+@media (max-width: 960px) {
+  .job { gap: 14px; grid-template-columns: auto minmax(148px, .85fr) 1.6fr auto auto }
+  .job-company :is(h2,h3) { font-size: 1.15rem }
+  .skills > div { display: block }
+}
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: auto 1fr;
+    grid-template-areas: "portrait location" "copy copy";
+    padding-block: 36px 44px;
+    gap: 22px 12px;
+  }
+  .portrait { margin: 0 44px 0 5px; width: 84px }
+  .signature { width: 56%; top: 5%; left: 96% }
+  .location { align-self: center; justify-self: end; margin: 0; font-size: .82rem }
+  .hero h1, .hero h1:lang(th) { font-size: clamp(2rem, 8.36vw, 3.55rem) }
+  .role { margin-top: 8px; font-size: clamp(1.03rem, 4.65vw, 1.32rem) }
+  .intro { margin-top: 16px; font-size: 1rem }
+  .actions { margin-top: 24px; gap: 10px }
+  .actions .button { font-size: .88rem; padding-inline: 14px; min-height: 46px; gap: 6px }
+  .home-section { padding-top: 28px; margin-bottom: 54px }
+  .section-heading { margin-bottom: 21px; gap: 4px 12px }
+  .section-heading .text-link { font-size: .87rem; gap: 5px }
+  .job { grid-template-columns: auto 1fr auto; grid-template-areas: "logo company arrow" "logo role role" "logo dates dates"; gap: 4px 14px; align-items: start; padding-block: 20px }
+  .job .company-logo { grid-area: logo; width: 42px; height: 42px }
+  .job-company { grid-area: company; display: flex; flex-wrap: wrap; gap: 0 10px; align-items: baseline }
+  .job-company span, .job-dates { font-size: .82rem }
+  .job-role { grid-area: role; font-size: .94rem }
+  .job-dates { grid-area: dates }
+  .job svg { grid-area: arrow; margin-top: 3px }
+  .background-section, .reviews, .contact-options { grid-template-columns: 1fr; gap: 34px }
+  .education, .skills { margin-top: 18px }
+  .skills > div { padding-block: 7px }
+  .education > div + div { margin-top: 18px }
+  .review-stats { gap: 8px; font-size: .81rem }
+  .review-stats span + span { padding-left: 8px }
+  .review figcaption { margin-top: 12px }
+  .contact-options p { margin-bottom: 10px }
+  .email-row { margin-block: 12px 38px; gap: 8px }
+  .email-row a { font-size: clamp(1.14rem, 5.8vw, 2.2rem) }
+  .email-row button { width: 38px; height: 38px }
+}
+@media (max-width: 390px) {
+  .actions .button { font-size: .875rem; padding-inline: 10px; gap: 5px }
+  .contact-links { gap: 6px 12px }
+  .hero h1 { font-size: 8.42vw }
+  .section-heading h2 { font-size: 1.48rem }
+}
+@media (max-width: 355px) {
+  .actions .button { font-size: .81rem; padding-inline: 9px; gap: 4px }
+  .actions .secondary svg { display: none }
+}

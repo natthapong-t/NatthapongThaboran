@@ -1,88 +1,49 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Inter, JetBrains_Mono, Noto_Sans_Thai } from "next/font/google";
-import "./globals.css";
-
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const notoSansThai = Noto_Sans_Thai({
-  variable: "--font-noto-sans-thai",
-  subsets: ["thai", "latin"],
-  display: "swap",
-});
-
-export const metadata: Metadata = {
-  metadataBase: new URL("https://natthapong-thaboran.vercel.app"),
-  title: "Natthapong Thaboran — Software Developer & UX/UI Designer",
-  description:
-    "Portfolio of Natthapong Thaboran (Ton) - Software Developer & UX/UI Designer based in Bangkok, Thailand. Crafting clean, usable digital experiences with Next.js, React, Flutter, .NET Core, and Figma.",
-  keywords: [
-    "Natthapong Thaboran",
-    "ณัฐพงษ์ ทาโบราณ",
-    "Software Developer",
-    "Full-Stack Developer",
-    "Frontend Developer",
-    "UX/UI Designer",
-    "Bangkok Thailand",
-    "Next.js Portfolio",
-    "Flutter Developer",
-    "BAAC Developer",
-    "Fastwork Freelance",
-  ],
-  authors: [{ name: "Natthapong Thaboran", url: "https://github.com/natthapong-t" }],
-  openGraph: {
-    url: "https://natthapong-thaboran.vercel.app",
-    title: "Natthapong Thaboran — Software Developer & UX/UI Designer",
-    description:
-      "Crafting clean, usable digital experiences with Next.js, React, Flutter, .NET Core, and Figma.",
-    type: "website",
-    locale: "th_TH",
-    images: ["/me.jpg"],
-  },
-  icons: {
-    icon: "/me.jpg",
-    shortcut: "/me.jpg",
-    apple: "/apple-icon.png",
-  },
-};
-
-import { LanguageProvider } from "@/context/LanguageContext";
+import { Space_Grotesk, Inter, Noto_Sans_Thai } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { GoogleAnalytics } from "@next/third-parties/google";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import { LanguageProvider } from "@/context/LanguageContext";
+import "./globals.css";
 
+const spaceGrotesk = Space_Grotesk({ variable: "--font-space-grotesk", subsets: ["latin"] });
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
+const notoSansThai = Noto_Sans_Thai({ variable: "--font-noto-sans-thai", subsets: ["thai"] });
 const gaId = process.env.NEXT_PUBLIC_GA_ID || "G-QN5T5J1VK7";
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+const title = "Natthapong Thaboran — Software Developer & UX/UI Designer";
+const description =
+  "I’m Ton, a developer and UX/UI designer in Bangkok. Explore my work on BAAC Astaffs, NaYoo’s home listings and websites for small businesses.";
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://natthapong-thaboran.vercel.app"),
+  title: { default: title, template: "%s — Natthapong Thaboran" },
+  description,
+  authors: [{ name: "Natthapong Thaboran", url: "https://github.com/natthapong-t" }],
+  openGraph: {
+    title, description, type: "website", locale: "en_US", alternateLocale: "th_TH",
+    images: [{ url: "/me.jpg", width: 742, height: 742, alt: "Natthapong Thaboran" }],
+  },
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} ${notoSansThai.variable} scroll-smooth`}
+      data-scroll-behavior="smooth"
+      className={`${spaceGrotesk.variable} ${inter.variable} ${notoSansThai.variable}`}
     >
-      <body className="min-h-screen flex flex-col antialiased selection:bg-primary selection:text-white">
-        <LanguageProvider>{children}</LanguageProvider>
+      <body id="top">
+        <LanguageProvider>
+          <Navbar />
+          <main id="main" tabIndex={-1}>{children}</main>
+          <Footer />
+        </LanguageProvider>
         <Analytics />
         <SpeedInsights />
-        {gaId && <GoogleAnalytics gaId={gaId} />}
+        <GoogleAnalytics gaId={gaId} />
       </body>
     </html>
   );

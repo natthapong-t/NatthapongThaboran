@@ -1,45 +1,34 @@
-import React from "react";
 import { notFound } from "next/navigation";
-import { EXPERIENCES } from "@/data/portfolio-data";
+import { EXPERIENCES } from "@/data/experiences";
 import ExperienceDetailClient from "./ExperienceDetailClient";
 
-export async function generateStaticParams() {
-  return EXPERIENCES.map((exp) => ({
-    slug: exp.slug,
-  }));
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return EXPERIENCES.map(({ slug }) => ({ slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+type Props = { params: Promise<{ slug: string }> };
+
+async function getExperience({ params }: Props) {
   const { slug } = await params;
-  const exp = EXPERIENCES.find((e) => e.slug === slug);
+  const job = EXPERIENCES.find((entry) => entry.slug === slug);
+  if (!job) notFound();
+  return job;
+}
 
-  if (!exp) {
-    return {
-      title: "Experience Not Found",
-    };
-  }
-
+export async function generateMetadata(props: Props) {
+  const job = await getExperience(props);
+  const title = `${job.role.en} at ${job.company}`;
+  const description = job.summary.en;
   return {
-    title: `${exp.company} — Natthapong Thaboran`,
-    description: exp.description,
+    title,
+    description,
+    openGraph: { title, description, url: `/experiences/${job.slug}`, images: [job.logo] },
   };
 }
 
-export default async function ExperienceDetailPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
-  const { slug } = await params;
-  const exp = EXPERIENCES.find((e) => e.slug === slug);
-
-  if (!exp) {
-    notFound();
-  }
-
-  return <ExperienceDetailClient slug={slug} />;
+export default async function ExperienceDetailPage(props: Props) {
+  const job = await getExperience(props);
+  return <ExperienceDetailClient slug={job.slug} />;
 }

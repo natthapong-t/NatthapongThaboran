@@ -1,8 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useSyncExternalStore } from "react";
-
-export type Language = "en" | "th";
+import type { Language } from "@/lib/types";
 
 const preferenceKey = "preferred_language";
 const changeEvent = "portfolio:language";
@@ -44,6 +43,27 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = language;
+    if (language !== readLanguage()) return;
+
+    // Restoring Thai changes line breaks above an anchor that the browser
+    // originally positioned against the server-rendered English page.
+    const hash = window.location.hash;
+    const section = document.getElementById(hash.slice(1));
+    if (!section?.matches("section")) return;
+
+    let active = true;
+    const frame = requestAnimationFrame(async () => {
+      await document.fonts.ready;
+      if (!active || window.location.hash !== hash) return;
+      const offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+      const distance = section.getBoundingClientRect().top - offset;
+      // Leave the scroll position alone if the reader has moved on.
+      if (Math.abs(distance) <= 2 * offset) section.scrollIntoView({ behavior: "instant" });
+    });
+    return () => {
+      active = false;
+      cancelAnimationFrame(frame);
+    };
   }, [language]);
 
   return (
