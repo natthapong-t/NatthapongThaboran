@@ -44,7 +44,7 @@
 .jobs { border-bottom: 1px solid var(--line) }
 .job {
   display: grid;
-  grid-template-columns: auto minmax(170px, .8fr) 1.6fr auto auto;
+  grid-template-columns: 50px minmax(170px, .8fr) minmax(0, 1.6fr) 11rem 19px;
   gap: 22px;
   align-items: center;
   padding: 24px 2px;
@@ -54,7 +54,7 @@
 .job-company :is(h2,h3) { font-size: 1.22rem; font-weight: 650; line-height: 1.35 }
 .job-company span, .job-dates, .job .summary { font-size: .9rem; color: var(--muted) }
 .job-role > p:first-child { color: var(--body); font-weight: 500 }
-.job-dates { font-variant-numeric: tabular-nums }
+.job-dates { font-variant-numeric: tabular-nums; text-align: right }
 .job svg { color: var(--muted) }
 .job:hover :is(h2, h3, svg) { color: var(--accent); text-decoration: underline; text-underline-offset: 4px }
 .background-section, .reviews, .contact-options { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 90px) }
@@ -92,6 +92,7 @@
 .contact-options p { margin-block: 10px 18px; max-width: 48ch; flex: 1 }
 .contact-links { display: flex; gap: 6px 20px; flex-wrap: wrap }
 .contact .text-link { color: white; font-size: .93rem }
+.contact .text-link:is(:hover, :focus-visible) { color: #bcd8ff; text-decoration: underline; text-underline-offset: 4px }
 .contact :focus-visible { outline-color: white }
 
 @media (min-width: 761px) and (max-height: 800px) {
@@ -99,7 +100,7 @@
   .home-section#projects { padding-top: 32px }
 }
 @media (max-width: 960px) {
-  .job { gap: 14px; grid-template-columns: auto minmax(148px, .85fr) 1.6fr auto auto }
+  .job { gap: 14px; grid-template-columns: 50px minmax(148px, .85fr) minmax(0, 1.6fr) 11rem 19px }
   .job-company :is(h2,h3) { font-size: 1.15rem }
   .skills > div { display: block }
 }
@@ -126,7 +127,7 @@
   .job-company { grid-area: company; display: flex; flex-wrap: wrap; gap: 0 10px; align-items: baseline }
   .job-company span, .job-dates { font-size: .82rem }
   .job-role { grid-area: role; font-size: .94rem }
-  .job-dates { grid-area: dates }
+  .job-dates { grid-area: dates; text-align: left }
   .job svg { grid-area: arrow; margin-top: 3px }
   .background-section, .reviews, .contact-options { grid-template-columns: 1fr; gap: 34px }
   .education, .skills { margin-top: 18px }

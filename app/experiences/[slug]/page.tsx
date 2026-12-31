@@ -19,7 +19,7 @@ async function getExperience({ params }: Props) {
 
 export async function generateMetadata(props: Props) {
   const job = await getExperience(props);
-  const title = `${job.role.en} at ${job.company}`;
+  const title = `${job.role} at ${job.company}`;
   const description = job.summary.en;
   return {
     title,

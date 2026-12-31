@@ -7,32 +7,12 @@ import { TESTIMONIALS } from "@/data/portfolio-data";
 import { PROJECTS, type ProjectSlug } from "@/data/projects";
 import { labels } from "@/data/translations";
 import { trackEvent } from "@/lib/analytics";
-import { copy, type CaseStudy } from "@/lib/types";
+import type { CaseStudy } from "@/lib/types";
 import { ProjectMeta } from "@/components/ProjectsSection";
 import { AdjacentLinks, BackLink } from "@/components/PortfolioLinks";
 import { ProjectGallery, ImageViewer } from "@/components/ProjectGallery";
 import PreorderDemo from "@/components/PreorderDemo";
 import { Review } from "@/components/TestimonialsSection";
-
-const phases = [
-  { name: copy("Flutter app", "แอป Flutter"), state: copy("In use", "เปิดใช้งานแล้ว") },
-  { name: copy(".NET Core services", "บริการ .NET Core"), state: copy("Tested with the app", "ทดสอบกับแอปแล้ว") },
-  { name: copy("Backend switch", "สลับระบบหลังบ้าน"), state: copy("Planning", "อยู่ระหว่างวางแผน") },
-];
-
-function Rollout() {
-  const { language } = useLanguage();
-  return (
-    <ol className="rollout">
-      {phases.map((phase) => (
-        <li key={phase.name.en}>
-          <strong>{phase.name[language]}</strong>
-          <span>{phase.state[language]}</span>
-        </li>
-      ))}
-    </ol>
-  );
-}
 
 export default function ProjectDetailClient({ slug, story }: { slug: ProjectSlug; story: CaseStudy }) {
   const { language } = useLanguage();
@@ -81,7 +61,6 @@ export default function ProjectDetailClient({ slug, story }: { slug: ProjectSlug
             <ProjectGallery images={section.images} layout={section.layout}
               onOpen={(image) => setVisibleIndex(images.indexOf(image))} />
           )}
-          {section.extra === "rollout" && <Rollout />}
           {section.extra === "tracker" && <PreorderDemo />}
           {section.extra === "review" && review && <Review review={review} />}
         </section>

@@ -45,7 +45,7 @@ export default function ExperienceSection({ archive = false }: { archive?: boole
                 <span>{jobTypes[job.type][language]}</span>
               </div>
               <div className="job-role">
-                <p>{job.role[language]}</p>
+                <p lang="en">{job.role}</p>
                 {archive && <p className="summary">{job.summary[language]}</p>}
               </div>
               <span className="job-dates">{job.period[language]}</span>

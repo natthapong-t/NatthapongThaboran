@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import SectionLink, { usePendingSection } from "./SectionLink";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ArrowDownRight, Menu, X } from "lucide-react";
@@ -17,6 +17,7 @@ const links = [
 export default function Navbar() {
   const { language, setLanguage } = useLanguage();
   const pathname = usePathname();
+  usePendingSection();
   const onHome = pathname === "/";
   const th = language === "th";
   const [open, setOpen] = useState(false);
@@ -47,13 +48,13 @@ export default function Navbar() {
     }}>
       <a className="skip" href="#main">{th ? "ข้ามไปยังเนื้อหา" : "Skip to content"}</a>
       <div className="container-page header-row">
-        <Link href={onHome ? "#home" : "/"} aria-label={`${PERSONAL_INFO.name[language]} · ${labels.home[language]}`}
+        <SectionLink href={onHome ? "#home" : "/#home"} aria-label={`${PERSONAL_INFO.name[language]} · ${labels.home[language]}`}
           className="wordmark" onClick={() => setOpen(false)}>
           <svg viewBox="0 0 61 32" width="53" height="30" aria-hidden="true">
             <path fill="currentColor" d="M1 30V2h7l13 17V2h7v28h-7L8 13v17H1Zm30-28h24v6h-8.5v22h-7V8H31Z" />
             <circle cx="56" cy="26.5" r="4" fill="#c02a2d" />
           </svg>
-        </Link>
+        </SectionLink>
         <div className="languages" role="group" aria-label={th ? "ภาษา" : "Language"}>
           {(["en", "th"] as const).map((lang) => (
             <button key={lang} type="button" lang={lang} aria-pressed={language === lang}
@@ -62,9 +63,9 @@ export default function Navbar() {
             </button>
           ))}
         </div>
-        <Link className="nav-contact button primary" href={onHome ? "#contact" : "/#contact"} onClick={() => setOpen(false)}>
+        <SectionLink className="nav-contact button primary" href={onHome ? "#contact" : "/#contact"} onClick={() => setOpen(false)}>
           {labels.contact[language]} <ArrowDownRight size={17} aria-hidden="true" />
-        </Link>
+        </SectionLink>
         <button
           type="button" ref={trigger} aria-controls="navigation" aria-expanded={open}
           aria-label={open ? (th ? "ปิดเมนู" : "Close menu") : (th ? "เปิดเมนู" : "Open menu")}
@@ -73,11 +74,9 @@ export default function Navbar() {
           {open ? <X /> : <Menu />}
         </button>
         <nav id="navigation" className="nav-links" data-open={open} aria-label={th ? "เมนูหลัก" : "Main"}>
-          {links.map(({ id, label, path }) => onHome ? (
-            <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>{label[language]}</a>
-          ) : (
-            <Link key={id} href={`/#${id}`} aria-current={path && pathname.startsWith(path) ? "location" : undefined}
-              onClick={() => setOpen(false)}>{label[language]}</Link>
+          {links.map(({ id, label, path }) => (
+            <SectionLink key={id} href={onHome ? `#${id}` : `/#${id}`} aria-current={path && pathname.startsWith(path) ? "location" : undefined}
+              onClick={() => setOpen(false)}>{label[language]}</SectionLink>
           ))}
         </nav>
       </div>

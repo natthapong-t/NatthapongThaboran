@@ -15,7 +15,7 @@ const gaId = process.env.NEXT_PUBLIC_GA_ID || "G-QN5T5J1VK7";
 
 const title = "Natthapong Thaboran — Software Developer & UX/UI Designer";
 const description =
-  "I’m Ton, a developer and UX/UI designer in Bangkok. Explore my work on BAAC Astaffs, NaYoo’s home listings and websites for small businesses.";
+  "I’m Natthapong Thaboran, a software developer at BAAC with a background in UX/UI design. I also design and build websites for freelance clients.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://natthapong-thaboran.vercel.app"),
@@ -32,7 +32,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      data-scroll-behavior="smooth"
       className={`${spaceGrotesk.variable} ${inter.variable} ${notoSansThai.variable}`}
     >
       <body id="top">

@@ -1,5 +1,6 @@
 "use client";
 
+import SectionLink from "./SectionLink";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
@@ -22,10 +23,11 @@ export function ResumeLink({ location }: { location: "hero" | "contact" }) {
 }
 
 export function BackLink({ href, children }: { href: string; children: React.ReactNode }) {
+  const Back = href.startsWith("/#") ? SectionLink : Link;
   return (
-    <Link className="back-link" href={href}>
+    <Back className="back-link" href={href}>
       <ArrowLeft size={17} aria-hidden="true" /> {children}
-    </Link>
+    </Back>
   );
 }
 

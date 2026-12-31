@@ -12,7 +12,7 @@ export interface Project {
   category: Category;
   status: ProjectStatus;
   featured: boolean;
-  cover: string | null;
+  cover: string;
   summary: Localized;
 }
 
@@ -21,7 +21,7 @@ export interface JobExperience {
   company: string;
   logo: string;
   type: JobType;
-  role: Localized;
+  role: string;
   period: Localized;
   location: Localized;
   summary: Localized;
@@ -47,7 +47,7 @@ export interface CaseStudy {
     heading: Localized;
     body: Localized;
     images?: GalleryImage[];
-    layout?: "continuous" | "compare";
-    extra?: "rollout" | "tracker" | "review";
+    layout?: "continuous" | "compare" | "devices";
+    extra?: "tracker" | "review";
   }[];
 }

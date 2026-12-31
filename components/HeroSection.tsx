@@ -1,5 +1,6 @@
 "use client";
 
+import SectionLink from "./SectionLink";
 import Image from "next/image";
 import { ArrowDown, MapPin } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
@@ -12,11 +13,11 @@ function Portrait() {
     <div className="portrait">
       <Image src={PERSONAL_INFO.avatar} width={742} height={742} sizes="(max-width: 760px) 88px, 240px"
         alt="" preload />
-      <svg viewBox="0 0 124 106" className="signature" aria-label="Ton" role="img"
+      <svg viewBox="0 0 124 106" className="signature" aria-hidden="true"
         fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
         <g strokeWidth="3.4" transform="rotate(-9 63 35)">
-          <path d="M11 19 Q37 10 68 12 M40 16 Q31 33 27 56" />
-          <path d="M57 32 C49 27 36 48 45 53 C55 59 67 35 58 32 C54 37 63 43 74 34 L68 53 C79 32 91 24 86 39 S86 57 106 40" />
+          <path d="M17 54 Q24 29 32 12 C32 26 39 46 48 55 Q53 31 63 10" />
+          <path d="M61 18 Q82 12 111 14 M88 14 Q78 35 74 56" />
         </g>
         <path strokeWidth="2.6" d="M90 66 Q81 87 20 90 M34 78 18 90 37 99" />
       </svg>
@@ -39,16 +40,16 @@ export default function HeroSection() {
         <p className="role" lang="en">{PERSONAL_INFO.role}</p>
         <p className="intro">
           {th ? (
-            <>ผมออกแบบหน้าจอใหม่และเขียนโค้ด Flutter ให้ <strong>Astaffs</strong> แอปลงเวลาและยื่นลาสำหรับพนักงาน ธ.ก.ส. กว่า 20,000 คน</>
+            "ผมณัฐพงษ์ครับ เริ่มจากงาน UX/UI Design ก่อนจะมาเป็น Software Developer ที่ ธ.ก.ส. นอกเวลางานประจำก็รับงานฟรีแลนซ์ด้านออกแบบและพัฒนาเว็บไซต์ด้วยครับ"
           ) : (
-            <>I redesigned the interface and rebuilt the Flutter front end for <strong>Astaffs</strong>, a timekeeping and leave app for over 20,000 BAAC employees.</>
+            "Hi, I’m Natthapong. I started out in UX/UI design and now work as a software developer at BAAC. I also design and build websites for freelance clients."
           )}
         </p>
         <div className="actions">
-          <a className="button primary" href="#projects"
+          <SectionLink className="button primary" href="#projects"
             onClick={() => trackEvent("click_view_projects", { location: "hero" })}>
             {th ? "ดูผลงาน" : "View projects"} <ArrowDown size={17} aria-hidden="true" />
-          </a>
+          </SectionLink>
           <ResumeLink location="hero" />
         </div>
       </div>

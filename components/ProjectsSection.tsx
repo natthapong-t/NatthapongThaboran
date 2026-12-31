@@ -11,7 +11,6 @@ import { trackEvent } from "@/lib/analytics";
 import type { Category, Project } from "@/lib/types";
 import { BackLink } from "./PortfolioLinks";
 import FilterBar from "./FilterBar";
-import TrackerCover from "./TrackerCover";
 
 export function ProjectMeta({ project }: { project: Project }) {
   const { language } = useLanguage();
@@ -34,13 +33,11 @@ export function ProjectCard({ project, location, first = false }: {
     <Link className="project-card" href={`/projects/${project.slug}`}
       onClick={() => trackEvent("open_project", { slug: project.slug, location })}>
       <div className="cover">
-        {project.cover ? (
-          <Image
-            src={project.cover} width={960} height={540} alt=""
-            sizes="(max-width: 700px) 100vw, (max-width: 1200px) 48vw, 550px"
-            loading={first ? "eager" : "lazy"}
-          />
-        ) : <TrackerCover />}
+        <Image
+          src={project.cover} width={960} height={540} alt=""
+          sizes="(max-width: 700px) 100vw, (max-width: 1200px) 48vw, 550px"
+          loading={first ? "eager" : "lazy"}
+        />
       </div>
       <div className="project-title">
         <ProjectHeading>{project.title[language]}</ProjectHeading>

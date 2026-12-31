@@ -15,9 +15,9 @@ export default function StackSection() {
         <h2 id="skills-title">{labels.skills[language]}</h2>
         <dl className="skills">
           {SKILLS.map(({ name, tools }) => (
-            <div key={name.en}>
-              <dt>{name[language]}</dt>
-              <dd>{typeof tools === "string" ? tools : tools[language]}</dd>
+            <div key={name} lang="en">
+              <dt>{name}</dt>
+              <dd>{tools}</dd>
             </div>
           ))}
         </dl>

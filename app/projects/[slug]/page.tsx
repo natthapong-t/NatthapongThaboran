@@ -28,7 +28,7 @@ export async function generateMetadata(props: Props) {
     openGraph: {
       title, description,
       url: `/projects/${project.slug}`,
-      images: [project.cover ?? "/me.jpg"],
+      images: [project.cover],
     },
   };
 }

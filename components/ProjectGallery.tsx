@@ -8,7 +8,7 @@ import type { GalleryImage } from "@/lib/types";
 
 interface GalleryProps {
   images: GalleryImage[];
-  layout?: "continuous" | "compare";
+  layout?: "continuous" | "compare" | "devices";
   onOpen: (image: GalleryImage) => void;
 }
 
@@ -31,7 +31,7 @@ export function ProjectGallery({ images, layout, onOpen }: GalleryProps) {
                 aria-label={`${th ? "ขยายภาพ" : "Enlarge image"} — ${caption}`} aria-haspopup="dialog">
                 <span className="image-frame">
                   <Image src={image.src} alt="" width={image.width} height={image.height}
-                    sizes={wide ? "(max-width: 860px) 100vw, 810px" : "(max-width: 700px) 100vw, 460px"} />
+                    sizes={wide || (layout === "devices" && i === 0) ? "(max-width: 860px) 100vw, 810px" : "(max-width: 700px) 100vw, 460px"} />
                 </span>
                 {!continuous && (
                   <span className="image-caption"><ZoomIn size={17} aria-hidden="true" />{caption}</span>

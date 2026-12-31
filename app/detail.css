@@ -20,14 +20,6 @@
 .story h2, .job-story h2, .related h2 { font-size: clamp(1.42rem, 2.7vw, 1.75rem); margin-bottom: 14px; letter-spacing: -.023em }
 .story > p, .job-story p { max-width: 74ch; font-size: 1.05rem; line-height: 1.8; color: var(--body) }
 .story .review { margin-top: 24px; padding-left: 24px; border-left: 3px solid var(--accent) }
-.rollout { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 36px }
-.rollout li { position: relative; padding: 22px 10px 0 0; border-top: 2px solid var(--line) }
-.rollout li::before {
-  content: ""; position: absolute; width: 14px; height: 14px; left: 0; top: -8px;
-  border-radius: 50%; background: var(--accent); border: 2px solid var(--accent);
-}
-.rollout li:last-child::before { background: white }
-.rollout span { display: block; color: var(--muted); font-size: .95rem }
 .tool-list { display: flex; gap: 6px 20px; align-items: baseline; margin-top: 46px; border-top: 1px solid var(--line); padding-block: 24px }
 .tool-list h2 { flex-shrink: 0 }
 .tool-list p { color: var(--muted); font-size: .95rem }
@@ -51,6 +43,11 @@
 /* Screens shown together belong to the same design decision. */
 .case-media { margin-top: 26px }
 .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 20px }
+.gallery.devices { grid-template-columns: minmax(0, 1fr) 20.6%; align-items: start }
+@media (max-width: 700px) {
+  .gallery.devices { grid-template-columns: minmax(0, 1fr) }
+  .devices figure:last-child { width: min(100%, 240px); justify-self: center }
+}
 .gallery .wide { max-width: 810px; width: 100%; margin-inline: auto; grid-column: 1 / -1 }
 .enlarge { display: block; width: 100%; cursor: zoom-in; text-align: left }
 .image-frame { display: block; position: relative; background: var(--wash); overflow: hidden; border-radius: 11px }
@@ -94,13 +91,15 @@ body:has(.viewer[open]) { overflow: hidden }
 .shop thead { background: #e7f3ed; color: #164831 }
 .shop :is(th,td) { padding: 8px; border: 1px solid #d8e4de }
 .shop th { font-weight: 550 }
-.shop select { width: 100%; padding: 6px; color: var(--ink); min-height: 40px; border: 1px solid #adbfb6; border-radius: 5px; cursor: pointer }
+.shop select, .batch-filter select { width: 100%; padding: 6px; color: var(--ink); min-height: 40px; border: 1px solid #adbfb6; border-radius: 5px; cursor: pointer }
 .lookup { border-left: 1px solid var(--line) }
 .lookup label { font-size: .95rem; color: var(--body) }
 .search-row { display: flex; gap: 8px; margin-top: 6px }
 .search-row input { min-width: 0; flex: 1; border: 1px solid #98a5b8; border-radius: 8px; padding: 6px 12px }
 .search-row .button { min-height: 44px; padding: 0 14px }
 .order-result { min-height: 64px; margin-top: 18px; color: var(--muted); font-size: .92rem }
+.batch-filter { display: grid; gap: 6px; margin-top: 14px }
+.order-result > div + div { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 12px }
 .order-result strong { display: block; color: var(--accent); font-size: 1.22rem; margin-top: 4px }
 
 @media (max-width: 800px) {
@@ -127,11 +126,6 @@ body:has(.viewer[open]) { overflow: hidden }
 @media (max-width: 700px) {
   .gallery { grid-template-columns: minmax(0, 1fr) }
   .adjacent a { font-size: 1rem }
-  .rollout { grid-template-columns: auto; margin: 24px 0 0 6px }
-  .rollout li { border: none; padding: 0 0 20px 24px }
-  .rollout li::before { left: -6px; top: 7px }
-  .rollout li:not(:last-child)::after { content: ""; position: absolute; top: 21px; bottom: -7px; left: 0; width: 2px; background: var(--line) }
-  .rollout li:last-child { padding-bottom: 0 }
 }
 @media (max-width: 400px) {
   .shop :is(th,td) { padding: 6px }

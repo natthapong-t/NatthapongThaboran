@@ -3,13 +3,13 @@ import { copy, type Category, type JobType, type Localized, type ProjectStatus }
 export const categories = {
   mobile: copy("Mobile apps", "แอปมือถือ"),
   web: copy("Web development", "พัฒนาเว็บไซต์"),
-  ux: copy("UX/UI design", "ออกแบบ UX/UI"),
+  ux: copy("UX/UI design", "UX/UI Design"),
   design: copy("Web design", "ออกแบบเว็บไซต์"),
 } satisfies Record<Category, Localized>;
 
 export const statuses = {
   live: copy("Live", "เปิดใช้งานแล้ว"),
-  client: copy("Client project", "งานลูกค้า"),
+  client: copy("Client project · Live", "งานลูกค้า · เปิดใช้งานแล้ว"),
   demo: copy("Demo", "เว็บตัวอย่าง"),
   exercise: copy("Design exercise", "โจทย์ออกแบบ"),
   concept: copy("Visual concept", "งานคอนเซปต์"),

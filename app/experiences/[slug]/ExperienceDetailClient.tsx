@@ -26,7 +26,7 @@ export default function ExperienceDetailClient({ slug }: { slug: string }) {
         <Image src={job.logo} alt="" width={80} height={80} className="company-logo" />
         <div>
           <h1>{job.company}</h1>
-          <p>{job.role[language]}</p>
+          <p lang="en">{job.role}</p>
         </div>
       </header>
       <p className="job-facts">

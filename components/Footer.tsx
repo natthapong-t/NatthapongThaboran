@@ -1,5 +1,6 @@
 "use client";
 
+import SectionLink from "./SectionLink";
 import { ArrowUp } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { PERSONAL_INFO } from "@/data/portfolio-data";
@@ -11,7 +12,7 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="container-page footer-row">
         <small>© {new Date().getFullYear()} {PERSONAL_INFO.name[language]}</small>
-        <a href="#top">{labels.backToTop[language]} <ArrowUp size={15} aria-hidden="true" /></a>
+        <SectionLink href="#top">{labels.backToTop[language]} <ArrowUp size={15} aria-hidden="true" /></SectionLink>
       </div>
     </footer>
   );

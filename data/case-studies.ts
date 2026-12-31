@@ -18,21 +18,21 @@ function website(folder: "ici" | "whale-services", captions: Localized[]): Galle
 export const CASE_STUDIES: Record<ProjectSlug, CaseStudy> = {
   "baac-astaffs": {
     lead: copy(
-      "How do you change the systems behind an app people need to clock in every morning?",
-      "เปลี่ยนระบบหลังบ้านอย่างไรให้พนักงานยังลงเวลาได้ทุกเช้า?",
+      "How does the app know whether an employee is close enough to their branch to clock in?",
+      "แอปรู้ได้อย่างไรว่าพนักงานอยู่ในเขตลงเวลาของสาขา?",
     ),
     role: copy(
-      "I took over the design of Astaffs, rebuilt its interface in Flutter and developed the new services behind it.",
-      "ผมรับช่วงต่อ Astaffs มาออกแบบหน้าจอใหม่ พัฒนาส่วนที่พนักงานใช้ด้วย Flutter และทำบริการหลังบ้านชุดใหม่",
+      "Redesigned the interface in Figma and rebuilt it in Flutter. Current work focuses on the backend migration.",
+      "ออกแบบหน้าจอใหม่ใน Figma พัฒนาแอปด้วย Flutter และกำลังปรับ Backend เป็น Microservices",
     ),
     links: [{ label: copy("View on Google Play", "ดูบน Google Play"), href: "https://play.google.com/store/apps/details?id=tech.baac.hrit.baacastaffs&hl=th" }],
     tools: ["Figma", "Flutter", "Dart", "C#", ".NET Core"],
     sections: [
       {
-        heading: copy("Clocking in comes first", "เปิดแอปมาเพื่อลงเวลา"),
+        heading: copy("Checking the branch boundary", "ตรวจสอบพิกัดด้วย Geofencing"),
         body: copy(
-          "BAAC’s HR app supports over 20,000 employees across Thailand. On the home screen, the clock-in button sits above the shortcuts. Someone arriving at work can clock in straight away, while leave requests and announcements have their own places below.",
-          "Astaffs รองรับพนักงาน ธ.ก.ส. กว่า 20,000 คนทั่วประเทศ บนหน้าหลักผมวางปุ่มลงเวลาไว้เหนือเมนูอื่น พอมาถึงที่ทำงานก็ลงเวลาได้เลย ส่วนการยื่นลาและอ่านข่าวมีทางเข้าแยกอยู่ด้านล่าง",
+          "When an employee taps the clock-in button, BAAC Astaffs compares their current location with the branch coordinates. The app only allows clock-in within the designated area for that branch.",
+          "เมื่อพนักงานกดลงเวลา BAAC Astaffs จะเทียบพิกัดปัจจุบันของพนักงานกับพิกัดสาขา หากอยู่ในขอบเขตที่กำหนดจึงจะลงเวลาได้",
         ),
         images: [{
           src: "/project-thumbnail/astaffs.jpg", width: 960, height: 540,
@@ -43,12 +43,11 @@ export const CASE_STUDIES: Record<ProjectSlug, CaseStudy> = {
         }],
       },
       {
-        heading: copy("When to switch the backend", "แอปกับระบบหลังบ้านเปิดใช้คนละช่วง"),
+        heading: copy("Moving the backend to microservices", "ปรับ Backend เป็น Microservices"),
         body: copy(
-          "The redesigned app is already in use. I’ve tested the new .NET Core services with it. The remaining decision is when to switch the app over, taking employees’ clock-in times into account.",
-          "แอปที่ผมออกแบบใน Figma และเขียนด้วย Flutter เปิดใช้แล้ว ส่วนบริการ .NET Core ชุดใหม่ทดสอบกับแอปแล้ว ขั้นต่อไปคือตกลงช่วงเวลาสลับระบบให้ไม่กระทบการลงเวลาของพนักงาน",
+          "The Flutter app is live and supports over 20k employees nationwide. Work is underway to split the backend into .NET Core microservices. The goal is to improve response times when many employees clock in at once.",
+          "แอปเวอร์ชัน Flutter เปิดใช้งานแล้วสำหรับพนักงานกว่า 2 หมื่นคนทั่วประเทศ ขณะนี้กำลังแยก Backend เป็น Microservices ด้วย .NET Core เพื่อให้ระบบตอบสนองได้เร็วขึ้นเมื่อพนักงานจำนวนมากลงเวลาพร้อมกัน",
         ),
-        extra: "rollout",
       },
     ],
   },
@@ -58,21 +57,21 @@ export const CASE_STUDIES: Record<ProjectSlug, CaseStudy> = {
       "บ้านสองหลังราคาใกล้กัน ใช้วัสดุต่างกันตรงไหน?",
     ),
     role: copy(
-      "I interviewed five groups, tested six layouts and designed Wasadu Dee for NaYoo’s property listings.",
-      "ผมสัมภาษณ์คน 5 กลุ่ม ทดสอบแบบร่าง 6 แบบ และออกแบบฟีเจอร์วัสดุดีบนเว็บน่าอยู่",
+      "Interviewed five groups, tested six layouts and designed the Wasadu Dee feature for NaYoo.",
+      "สัมภาษณ์ผู้เกี่ยวข้อง 5 กลุ่ม ทดสอบ Wireframe 6 แบบ และออกแบบฟีเจอร์วัสดุดีบนเว็บน่าอยู่",
     ),
     tools: ["Figma", "Auto Layout", "LINE Official Account"],
     sections: [
       {
         heading: copy("Finding the material and the brand", "ถ้าอยากรู้เรื่องหลังคา ควรดูตรงไหน?"),
         body: copy(
-          "I spoke with NaYoo users, experienced homebuilders, contractors, developers and staff at building supply stores. When comparing similar homes, buyers wanted to know both the material and its brand. I tested ways to present that information and grouped it by type of work so people could start with the part of the house they cared about.",
-          "ผมคุยกับผู้ใช้เว็บน่าอยู่ คนที่เคยสร้างบ้าน ผู้รับเหมา เจ้าของโครงการ และทีมร้านวัสดุก่อสร้าง คนซื้อบ้านอยากรู้ทั้งชนิดและยี่ห้อของวัสดุ หลังทดสอบแบบร่าง ผมจึงแบ่งวัสดุเป็นหมวดตามงานก่อสร้าง ใครอยากเทียบหลังคาก็เปิดดูเฉพาะส่วนนั้นได้",
+          "Interviews with NaYoo users, homebuilders, contractors, developers and building supply retailers highlighted two details buyers wanted to compare — material and brand. After testing six layouts, I grouped the information by type of work so buyers could go straight to the part of the house they cared about.",
+          "จากการคุยกับผู้ใช้เว็บน่าอยู่ คนที่เคยสร้างบ้าน ผู้รับเหมา เจ้าของโครงการ และร้านวัสดุก่อสร้าง พบว่าคนซื้อบ้านอยากรู้ทั้งชนิดและยี่ห้อของวัสดุ หลังทดสอบ Wireframe จึงแยกข้อมูลตามประเภทงานก่อสร้าง ใครสนใจหลังคาก็เปิดดูเฉพาะส่วนนั้นได้",
         ),
         images: [
           slide("nayoo/1-wireframes-section.png",
-            "Six ways to arrange materials on a property page. I tried both rows and compact groups of images.",
-            "แบบร่าง 6 แบบของส่วนวัสดุในหน้ารายละเอียดบ้าน ลองทั้งการเรียงเป็นแถวและจัดเป็นกลุ่มภาพ"),
+            "Six layouts for the materials section, from single rows to groups of images.",
+            "Wireframe 6 แบบของส่วนวัสดุในหน้ารายละเอียดบ้าน ลองทั้งการเรียงเป็นแถวและจัดเป็นกลุ่มภาพ"),
           slide("nayoo/3-ui-detail.png",
             "The final view groups items by construction trade and pairs each photo with the material and brand.",
             "หน้าที่เลือกใช้แยกหมวดตามประเภทงานก่อสร้าง วางชื่อวัสดุและยี่ห้อไว้กับรูป"),
@@ -81,8 +80,8 @@ export const CASE_STUDIES: Record<ProjectSlug, CaseStudy> = {
       {
         heading: copy("A clue before opening a listing", "รู้ตั้งแต่หน้ารวมว่าบ้านหลังไหนมีข้อมูลวัสดุ"),
         body: copy(
-          "A listing card already shows a photo, price and location. I tried several positions for a small Wasadu Dee label, then placed it near the top so buyers could spot homes with material details before opening them.",
-          "บนการ์ดบ้านมีทั้งภาพ ราคา และทำเลอยู่แล้ว ผมลองวางป้ายวัสดุดีหลายตำแหน่ง ก่อนเลือกไว้ด้านบนเพื่อให้คนซื้อเห็นว่าบ้านหลังไหนมีรายละเอียดวัสดุให้เปิดดูต่อ",
+          "The listing card already shows a photo, price and location. A small Wasadu Dee label near the top tells buyers which listings include material details.",
+          "นอกจากภาพ ราคา และทำเลแล้ว ป้ายวัสดุดีที่ด้านบนของการ์ดยังบอกว่าบ้านหลังไหนมีข้อมูลวัสดุให้ดูต่อ",
         ),
         images: [
           slide("nayoo/2-wireframes-cards.png", "Testing the position of the label on six listing cards.", "ตำแหน่งป้ายวัสดุดีบนการ์ดบ้านทั้ง 6 แบบ"),
@@ -92,11 +91,11 @@ export const CASE_STUDIES: Record<ProjectSlug, CaseStudy> = {
       {
         heading: copy("From Figma to the rest of NaYoo", "ส่งต่อแบบให้ทีมพัฒนา"),
         body: copy(
-          "I prepared reusable components and layout rules in Figma for the web team. I also designed the menus and property messages that agents use on LINE.",
-          "ผมเตรียมคอมโพเนนต์และกติกาการจัดวางใน Figma ให้ทีมเว็บใช้ต่อ และออกแบบเมนูกับข้อความแนะนำโครงการสำหรับนายหน้าบน LINE",
+          "The web team received reusable Figma components and layout rules. The LINE designs covered the menus and property previews agents send to buyers.",
+          "ชุดงานที่ส่งให้ทีมเว็บมีทั้ง Component และแนวทางจัด Layout ใน Figma ส่วนงานบน LINE ครอบคลุมเมนูและข้อความแนะนำโครงการที่นายหน้าใช้ส่งให้ลูกค้า",
         ),
         images: [
-          slide("nayoo/5-design-system.png", "Type, colours and component variants in the design system.", "ตัวอักษร สี และรูปแบบของคอมโพเนนต์ในชุดออกแบบ"),
+          slide("nayoo/5-design-system.png", "Type, colours and component variants in the design system.", "ตัวอักษร สี และ Component Variants ใน Design System"),
           slide("nayoo/6-line-oa.png", "Property previews and menus for LINE Official Account.", "ตัวอย่างข้อมูลบ้านและเมนูใน LINE Official Account"),
         ],
       },
@@ -108,8 +107,8 @@ export const CASE_STUDIES: Record<ProjectSlug, CaseStudy> = {
       "ถ้าลูกค้าเข้ามาเพราะอยากล้างแอร์ เขาควรเจอบริการนี้ทันที",
     ),
     role: copy(
-      "I designed the website, from the navigation and page layout to the colours and illustrations used across the homepage.",
-      "ผมออกแบบเว็บไซต์ตั้งแต่เมนูและลำดับเนื้อหา ไปจนถึงการเลือกสีและภาพประกอบบนหน้าแรก",
+      "Designed the navigation and homepage layout, including the colour palette and illustrations.",
+      "ออกแบบเมนูและจัดลำดับเนื้อหาบนหน้าแรก รวมถึงเลือกสีและภาพประกอบสำหรับเว็บไซต์",
     ),
     tools: ["Figma"],
     links: [
@@ -120,8 +119,8 @@ export const CASE_STUDIES: Record<ProjectSlug, CaseStudy> = {
       {
         heading: copy("Three services in the main menu", "ให้ลูกค้าเลือกจากงานที่ต้องการ"),
         body: copy(
-          "Whale Services handles AC cleaning, renovation and after-sales support. I used those three service names in the main menu. For visitors still deciding, I paired each service with a photo and a short description further down the page.",
-          "ผมใช้ชื่อล้างแอร์ รีโนเวท และบริการหลังการขายเป็นเมนูหลัก คนที่รู้ว่าจะจ้างทำอะไรเลือกได้เลย ส่วนคนที่ยังดูอยู่ เลื่อนลงมาเจอรูปและคำอธิบายงานของแต่ละทีม",
+          "Customers who know what they need can choose AC cleaning, renovations or after-sales support from the main menu. Further down, photos and short descriptions explain what each team does.",
+          "ลูกค้าที่รู้ว่าต้องการจ้างงานอะไรเลือกได้เลยจากเมนูล้างแอร์ รีโนเวท หรือบริการหลังการขาย ส่วนคนที่อยากดูรายละเอียดก่อน เลื่อนลงมาอ่านคำอธิบายพร้อมภาพงานของแต่ละทีมได้",
         ),
         layout: "continuous",
         images: website("whale-services", [
@@ -145,29 +144,41 @@ export const CASE_STUDIES: Record<ProjectSlug, CaseStudy> = {
   },
   "preorder-tracker": {
     lead: copy(
-      "Could customers check their pre-orders without asking the shop for an update each time?",
-      "ลูกค้าจะเช็กพรีออเดอร์เองได้ไหม โดยที่ร้านยังใช้ตารางเดิม?",
+      "Pre-order tracking for Usamimishop customers, from purchase to shipping back to Thailand.",
+      "ระบบติดตามพรีออเดอร์ของ Usamimishop ตั้งแต่สั่งซื้อจนถึงรอบส่งสินค้ากลับไทย",
     ),
     role: copy(
-      "I built a lookup page using the order records the shop already kept in Google Sheets.",
-      "ผมทำหน้าค้นหาออเดอร์โดยใช้ข้อมูลที่ร้านบันทึกอยู่แล้วใน Google Sheets",
+      "Built the order lookup and filters using the shop’s existing Google Sheets records.",
+      "พัฒนาหน้าค้นหาและตัวกรองออเดอร์ โดยเชื่อมกับ Google Sheets ที่ร้านใช้จัดการคำสั่งซื้อ",
     ),
-    tools: ["Google Sheets"],
+    tools: ["Google Sheets API", "Netlify"],
+    links: [{ label: copy("Visit live website", "ดูเว็บไซต์จริง"), href: "https://usamimishop.netlify.app/" }],
     sections: [
       {
-        heading: copy("One update, two views", "ร้านอัปเดตครั้งเดียว ลูกค้าเช็กเองได้"),
+        heading: copy("Search by X handle", "ค้นหาด้วยชื่อบัญชี X"),
         body: copy(
-          "The shop was already keeping track of orders in a spreadsheet. Every status question meant looking up a row and replying by message. I connected a web page to the sheet so customers could enter the social handle they ordered with and see the current status.",
-          "ร้านจดออเดอร์ไว้ในตารางอยู่แล้ว แต่ทุกครั้งที่มีคนทักมาถามก็ต้องไล่หาแถวแล้วตอบแชต ผมเลยทำหน้าเว็บให้ลูกค้ากรอกชื่อบัญชีที่ใช้สั่งซื้อ เพื่อดูสถานะที่ร้านอัปเดตไว้ในตาราง",
+          "The shop updates orders in Google Sheets. Buyers enter the X handle they used to order, with or without @, to see the latest status and payment amount.",
+          "ร้านอัปเดตออเดอร์ใน Google Sheets ไฟล์เดิม ลูกค้ากรอกชื่อบัญชี X ที่ใช้สั่งซื้อ จะใส่ @ หรือเว้นไว้ก็ได้ แล้วดูสถานะและยอดชำระได้ทันที",
         ),
-        extra: "tracker",
+        layout: "devices",
+        images: [
+          {
+            src: "/project-thumbnail/usamimishop.png", width: 1680, height: 945,
+            caption: copy("Desktop search page", "หน้าค้นหาบนคอมพิวเตอร์"),
+          },
+          {
+            src: "/project-gallery/usamimishop/mobile.png", width: 585, height: 1266,
+            caption: copy("Mobile search page", "หน้าค้นหาบนมือถือ"),
+          },
+        ],
       },
       {
-        heading: copy("What stayed the same for the shop", "ร้านยังทำงานแบบเดิม"),
+        heading: copy("Orders across multiple shipments", "เมื่อสินค้าในบัญชีเดียวกันมาคนละรอบ"),
         body: copy(
-          "The shop owner can keep editing the same sheet throughout the day. There’s no second dashboard to update. The customer only needs a way to look up an order.",
-          "เจ้าของร้านยังแก้สถานะในไฟล์เดิมได้ตลอดวัน ไม่ต้องกรอกข้อมูลซ้ำในระบบจัดการอีกตัว ฝั่งลูกค้าใช้แค่หน้าค้นหาออเดอร์",
+          "A buyer with several pre-orders can filter by shipping batch to see which items are coming to Thailand together.",
+          "ถ้าสินค้ามีหลายรอบส่งกลับไทย ลูกค้าเลือกรอบที่สนใจเพื่อดูว่าสินค้าชิ้นไหนจะมาพร้อมกันได้",
         ),
+        extra: "tracker",
       },
     ],
   },
@@ -177,8 +188,8 @@ export const CASE_STUDIES: Record<ProjectSlug, CaseStudy> = {
       "บางคนเข้ามาหาประกัน บางคนมีเลขเคลมอยู่ในมือแล้ว",
     ),
     role: copy(
-      "I designed the iCare homepage in Figma and built the responsive site in Next.js and TypeScript.",
-      "ผมออกแบบหน้าแรกใน Figma และพัฒนาเว็บด้วย Next.js กับ TypeScript ให้ใช้ได้ทั้งบนมือถือและคอมพิวเตอร์",
+      "Designed the homepage in Figma and built the mobile and desktop layouts with Next.js and TypeScript.",
+      "ออกแบบหน้าแรกใน Figma และพัฒนาเว็บสำหรับมือถือและคอมพิวเตอร์ด้วย Next.js และ TypeScript",
     ),
     note: copy(
       "This is a portfolio demo. Use it to explore the screens only. Please keep real policy and claim details out of the form.",
@@ -193,8 +204,8 @@ export const CASE_STUDIES: Record<ProjectSlug, CaseStudy> = {
       {
         heading: copy("Two tasks above the product list", "เลือกประกันหรือค้นหาเคลมได้จากหน้าแรก"),
         body: copy(
-          "I placed the button for finding insurance above a separate claim lookup field. Further down, the page groups products by what they protect, from a car or home to cargo in transit.",
-          "ผมวางปุ่มค้นหาประกันไว้เหนือช่องค้นหาด้วยเลขรับแจ้งเคลม ถัดลงมาเป็นหมวดสินค้าที่แยกตามสิ่งที่ต้องการคุ้มครอง ตั้งแต่รถ บ้าน ไปจนถึงสินค้าระหว่างขนส่ง",
+          "A claim lookup field sits just below the button for finding insurance. The product list further down groups plans by what they cover, from homes and cars to cargo in transit.",
+          "ใต้ปุ่มค้นหาประกันมีช่องให้กรอกเลขรับแจ้งเคลม ถัดลงมาเป็นแผนประกันที่แบ่งตามสิ่งที่คุ้มครอง เช่น รถ บ้าน และสินค้าระหว่างขนส่ง",
         ),
         layout: "continuous",
         images: website("ici", [
@@ -215,16 +226,16 @@ export const CASE_STUDIES: Record<ProjectSlug, CaseStudy> = {
       "ลูกค้าโทรมาเลื่อนนัด พนักงานควรใช้ช่องค้นหาไหน?",
     ),
     role: copy(
-      "For this design exercise I reworked the appointment table and mapped a booking from LINE to the salon.",
-      "ผมลองออกแบบตารางนัดหมายใหม่ แล้ววาดเส้นทางของลูกค้าตั้งแต่จองผ่าน LINE ไปจนถึงเข้ารับบริการที่ร้าน",
+      "Redesigned the appointment table and mapped the customer journey from booking on LINE to visiting the salon.",
+      "ออกแบบตารางนัดหมายใหม่และทำ Customer Journey Map ตั้งแต่ลูกค้าจองผ่าน LINE จนถึงเข้ารับบริการที่ร้าน",
     ),
     tools: ["Figma"],
     sections: [
       {
         heading: copy("One search box, with counts in the filter", "รวมช่องค้นหาและย้ายจำนวนไปไว้กับสถานะ"),
         body: copy(
-          "The old screen had two search fields and five separate totals. In my prototype there’s one search field. Opening the status filter shows how many bookings each choice will return.",
-          "หน้าจอเดิมมีช่องค้นหา 2 จุดและกล่องยอดนัดหมายอีก 5 กล่อง ในต้นแบบผมรวมช่องค้นหาเป็นจุดเดียว แล้วให้ตัวกรองแสดงจำนวนนัดของแต่ละสถานะก่อนเลือก",
+          "The original screen had two search fields and five separate totals. The prototype combines the search fields and shows the appointment count beside each status in the filter.",
+          "เดิมหน้าจอมีช่องค้นหา 2 จุดและกล่องสรุปยอด 5 กล่อง Prototype ใหม่เหลือช่องค้นหาเดียว และแสดงจำนวนนัดไว้ข้างแต่ละสถานะในตัวกรอง",
         ),
         layout: "compare",
         images: [
@@ -234,14 +245,14 @@ export const CASE_STUDIES: Record<ProjectSlug, CaseStudy> = {
             1600, 1458),
           slide("betask/2-after-filter.png",
             "Prototype. The status filter opens inside the table controls and lists the counts.",
-            "ต้นแบบที่ปรับแล้ว ตัวกรองสถานะอยู่ในแถวเดียวกับตัวกรองอื่นและแสดงจำนวนในรายการ"),
+            "Prototype ที่ปรับแล้ว ตัวกรองสถานะอยู่ในแถวเดียวกับตัวกรองอื่นและแสดงจำนวนในรายการ"),
         ],
       },
       {
         heading: copy("Making room for the appointments", "เหลือพื้นที่ให้ข้อมูลนัดหมาย"),
         body: copy(
-          "I moved repeated actions into a menu on each row and added checkboxes for working on several bookings together. Notifications and account settings stay in the top bar.",
-          "ผมเก็บปุ่มที่ซ้ำทุกแถวไว้ในเมนูของแต่ละนัด และเพิ่มช่องให้เลือกจัดการหลายรายการพร้อมกัน ส่วนการแจ้งเตือนกับบัญชีผู้ใช้อยู่บนแถบด้านบน",
+          "A menu on each row holds the actions for that appointment. Checkboxes let staff manage several bookings together, while notifications and account settings stay in the top bar.",
+          "แต่ละแถวมีเมนูสำหรับจัดการนัดนั้นโดยเฉพาะ พนักงานเลือกหลายแถวพร้อมกันได้ด้วยช่องทำเครื่องหมาย ส่วนการแจ้งเตือนและบัญชีผู้ใช้อยู่บนแถบด้านบน",
         ),
         images: [
           slide("betask/3-after-notif.png", "A notification in the header, clear of the booking rows.", "การแจ้งเตือนที่แถบด้านบนโดยไม่บังแถวนัดหมาย"),
@@ -251,8 +262,8 @@ export const CASE_STUDIES: Record<ProjectSlug, CaseStudy> = {
       {
         heading: copy("The customer’s side of a booking", "ฝั่งลูกค้าที่จองผ่าน LINE"),
         body: copy(
-          "I mapped the steps a customer takes to book, pay a deposit and confirm the appointment. A next pass would replace the repeated “Home / Home” breadcrumb with “Appointments / Booking list” and use the same status names in the filter and table.",
-          "ผมไล่ขั้นตอนตั้งแต่ลูกค้าจองคิว จ่ายมัดจำ ไปจนถึงยืนยันนัด ถ้าปรับต้นแบบต่อ ผมจะเปลี่ยน “Home / Home” เป็น “นัดหมาย / รายการนัดหมาย” และใช้ชื่อสถานะให้ตรงกันทั้งในตัวกรองและตาราง",
+          "The journey starts when a customer adds the salon on LINE. It follows the booking through the deposit, confirmation and visit, ending with a review.",
+          "ลูกค้าเริ่มจากเพิ่มเพื่อนกับร้านใน LINE เลือกคิว จ่ายมัดจำ และยืนยันนัด หลังเข้ารับบริการจึงประเมินความพึงพอใจ",
         ),
         images: [
           slide("betask/5-customer-journey.png", "The journey from adding the salon on LINE to leaving a review.", "ตั้งแต่เพิ่มเพื่อนใน LINE จนถึงประเมินบริการหลังจบงาน"),
@@ -266,16 +277,16 @@ export const CASE_STUDIES: Record<ProjectSlug, CaseStudy> = {
       "จากรายการออเดอร์บนจอถึงกล่องสุดท้ายที่ส่งให้ขนส่ง ร้านต้องทำอะไรบ้าง?",
     ),
     role: copy(
-      "I prototyped the steps on desktop and mobile, from preparing a batch to recording who picked it up.",
-      "ผมทำต้นแบบบนคอมพิวเตอร์และมือถือ ตั้งแต่เตรียมรายการส่งไปจนถึงเก็บหลักฐานว่าใครมารับพัสดุ",
+      "Prototyped the desktop and mobile screens for preparing shipments and recording courier pickup.",
+      "สร้าง Prototype สำหรับ Desktop และ Mobile ครอบคลุมตั้งแต่การเตรียมรายการส่งจนถึงการเก็บหลักฐานรับพัสดุ",
     ),
     tools: ["Figma"],
     sections: [
       {
         heading: copy("Prepare the batch on a computer", "จัดรายการบนคอมพิวเตอร์"),
         body: copy(
-          "In the original workflow, staff copied order details to Excel to check parcels against the courier’s list. My prototype lets them select orders in the table and review a single dispatch list before moving to a phone.",
-          "เดิมร้านต้องคัดลอกออเดอร์ลง Excel เพื่อเช็กของก่อนส่ง ผมลองให้พนักงานเลือกออเดอร์จากตารางแล้วตรวจรายการที่จะส่งในหน้าสรุป จากนั้นค่อยไปทำต่อบนมือถือ",
+          "Staff used to copy orders into Excel to check parcels before pickup. In the prototype, they select orders from the table, review the batch on a computer and continue on a phone.",
+          "เดิมร้านต้องคัดลอกออเดอร์ลง Excel เพื่อเช็กของก่อนส่ง ใน Prototype พนักงานเลือกออเดอร์จากตาราง ตรวจรายการบนคอมพิวเตอร์ แล้วใช้มือถือเช็กพัสดุที่จุดส่งของ",
         ),
         images: [
           slide("shipnity/1-before-comparison.png", "The original table with repeated controls marked for review.", "ตารางเดิมและจุดที่มีข้อมูลหรือปุ่มซ้ำกัน"),
@@ -286,8 +297,8 @@ export const CASE_STUDIES: Record<ProjectSlug, CaseStudy> = {
       {
         heading: copy("Check each parcel at the door", "สแกนพัสดุและเซ็นรับตรงจุดส่งของ"),
         body: copy(
-          "On the phone, the shop can scan a QR code on each parcel and hand the screen to the courier. The signature field opens a drawing area, so I’d change “Upload signature” to “Ask the courier to sign” and label the final action “Save signature”.",
-          "พนักงานใช้มือถือสแกน QR Code บนกล่องแล้วส่งหน้าจอให้ขนส่งเซ็น ปุ่มในต้นแบบเขียนว่า “อัปโหลดลายเซ็น” แต่กดแล้วเปิดพื้นที่ให้เขียน ผมจึงอยากเปลี่ยนเป็น “ให้ขนส่งเซ็นรับ” แล้วใช้ “บันทึกลายเซ็น” เป็นปุ่มยืนยัน",
+          "Staff scan the QR code on each parcel, then hand the phone to the courier. The signature field lets the courier sign directly on the screen.",
+          "พนักงานร้านใช้มือถือสแกน QR Code บนกล่องทีละใบ เมื่อตรวจครบแล้วก็ส่งมือถือให้พนักงานขนส่งเซ็นรับบนหน้าจอ",
         ),
         images: [
           slide("shipnity/4-mobile-screens.png", "The mobile dispatch list and parcel checks.", "รายการส่งของและขั้นตอนตรวจพัสดุบนมือถือ"),
@@ -297,8 +308,8 @@ export const CASE_STUDIES: Record<ProjectSlug, CaseStudy> = {
       {
         heading: copy("If a parcel comes back", "ถ้าพัสดุถูกตีกลับ"),
         body: copy(
-          "I put the return reason and tracking events inside the order details on both devices. This shows how the proposed flow handles a return. It hasn’t been measured in a live shop.",
-          "ผมวางเหตุผลที่ตีกลับกับประวัติการขนส่งไว้ในรายละเอียดออเดอร์ทั้งสองอุปกรณ์ ทั้งหมดนี้เป็นข้อเสนอในต้นแบบ ยังไม่มีผลวัดจากการใช้งานจริงของร้าน",
+          "If a parcel comes back, staff can open the order on either device to see the tracking history and the reason for the return.",
+          "เมื่อพัสดุตีกลับ พนักงานเปิดรายละเอียดออเดอร์เพื่อดูประวัติการขนส่งและสาเหตุที่ตีกลับได้ทั้งบนคอมพิวเตอร์และมือถือ",
         ),
         images: [
           slide("shipnity/6-tracking-return.png", "Tracking history and a return reason on desktop and mobile.", "ประวัติการขนส่งและสาเหตุที่ตีกลับบนคอมและมือถือ"),
@@ -312,16 +323,16 @@ export const CASE_STUDIES: Record<ProjectSlug, CaseStudy> = {
       "จะโชว์ทั้งชนิดเหล็กที่ขายและงานแปรรูปที่รับทำในหน้าเดียวได้อย่างไร?",
     ),
     role: copy(
-      "I explored the visual direction and designed light and dark desktop layouts in Figma.",
-      "ผมทดลองเลือกภาพ ตัวอักษร และจัดหน้าเว็บสำหรับจอคอมพิวเตอร์ทั้งธีมสว่างและมืดใน Figma",
+      "Designed light and dark desktop layouts in Figma and selected the type and photography for each section.",
+      "ออกแบบหน้าเว็บสำหรับจอคอมพิวเตอร์ใน Figma ทั้ง Light Mode และ Dark Mode พร้อมเลือกตัวอักษรและภาพประกอบแต่ละส่วน",
     ),
     tools: ["Figma"],
     sections: [
       {
         heading: copy("Light and dark studies", "ลองจัดภาพกับตัวอักษรบนพื้นสว่างและมืด"),
         body: copy(
-          "I used large outlined letters to mark the main sections. Product photographs carry most of the detail, from the edges of a steel beam to the curve of a coil.",
-          "ผมใช้ตัวอักษรเส้นขอบขนาดใหญ่แยกแต่ละส่วน แล้วให้ภาพสินค้าเล่ารายละเอียดของวัสดุ ทั้งขอบเหล็กรูปพรรณและผิวโค้งของเหล็กม้วน",
+          "Large outlined headings separate the sections. Close-up photographs show the edges of steel beams and the curves of rolled steel.",
+          "หัวข้อขนาดใหญ่แบบเส้นขอบช่วยแบ่งเนื้อหาแต่ละส่วน ภาพถ่ายระยะใกล้แสดงรายละเอียดของเหล็ก ตั้งแต่ขอบเหล็กรูปพรรณไปจนถึงผิวโค้งของเหล็กม้วน",
         ),
         images: [slide("steelx/1-showcase.png", "Light and dark layouts for SteelX.", "หน้าจอ SteelX บนพื้นหลังสว่างและมืด")],
       },
@@ -331,7 +342,7 @@ export const CASE_STUDIES: Record<ProjectSlug, CaseStudy> = {
           "The full page introduces the supplier, shows the steel products and then moves on to processing services. A map and contact details close the page for buyers planning an enquiry.",
           "หน้าเว็บเริ่มจากแนะนำบริษัท ตามด้วยประเภทเหล็กที่มีขายและบริการแปรรูป ส่วนท้ายวางแผนที่กับข้อมูลติดต่อไว้ด้วยกันสำหรับคนที่ต้องการสอบถาม",
         ),
-        images: [slide("steelx/2-desktop-light.png", "The full desktop layout in the light theme.", "หน้าเว็บฉบับเต็มในธีมสว่าง", 1200, 3535)],
+        images: [slide("steelx/2-desktop-light.png", "The full desktop layout in the light theme.", "หน้าเว็บฉบับเต็มใน Light Mode", 1200, 3535)],
       },
     ],
   },

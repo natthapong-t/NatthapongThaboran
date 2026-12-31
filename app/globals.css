@@ -137,10 +137,6 @@ strong { font-weight: 600; color: var(--ink) }
   .nav-contact { padding-inline: 10px }
   .footer-row { gap: 0 }
 }
-@media (prefers-reduced-motion: no-preference) {
-  /* A direct link should land immediately, even before the saved language loads. */
-  html:focus-within { scroll-behavior: smooth }
-}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important }
 }

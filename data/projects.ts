@@ -3,14 +3,14 @@ import { copy, type Project } from "@/lib/types";
 export const PROJECTS = [
   {
     slug: "baac-astaffs",
-    title: copy("BAAC Astaffs", "Astaffs ธ.ก.ส."),
+    title: copy("BAAC Astaffs", "BAAC Astaffs"),
     category: "mobile",
     status: "live",
     featured: true,
     cover: "/project-thumbnail/astaffs.jpg",
     summary: copy(
-      "I put the clock-in button on the first screen. Now I’m planning the backend switch around the morning rush.",
-      "ผมวางปุ่มลงเวลาไว้ที่หน้าแรก ตอนนี้กำลังวางแผนย้ายระบบหลังบ้านให้พนักงานยังลงเวลาได้ตามปกติทุกเช้า",
+      "The app checks the employee’s location against the branch’s designated area before allowing them to clock in.",
+      "แอปตรวจสอบพิกัดก่อนลงเวลา พนักงานลงเวลาได้เฉพาะเมื่ออยู่ในพื้นที่ที่สาขากำหนด",
     ),
   },
   {
@@ -21,8 +21,8 @@ export const PROJECTS = [
     featured: true,
     cover: "/project-thumbnail/nayoo-wasadudee.png",
     summary: copy(
-      "After testing six layouts, I grouped materials by type of work so buyers could compare the roofs or walls of two homes.",
-      "หลังทดสอบแบบร่าง 6 แบบ ผมแยกวัสดุตามประเภทงานก่อสร้าง ให้คนซื้อบ้านเทียบได้ว่าหลังคาหรือผนังของแต่ละหลังใช้วัสดุอะไร",
+      "Homebuyers can compare materials by part of the house, from the roof to the walls, and see which brands each developer uses.",
+      "คนซื้อบ้านเลือกดูวัสดุทีละส่วนได้ เช่น เทียบว่าหลังคาของแต่ละโครงการใช้วัสดุอะไร ยี่ห้อไหน",
     ),
   },
   {
@@ -33,20 +33,20 @@ export const PROJECTS = [
     featured: true,
     cover: "/project-thumbnail/whale-services.jpg",
     summary: copy(
-      "I gave AC cleaning, renovations and after-sales support their own links so customers could go straight to the service they needed.",
-      "ผมแยกล้างแอร์ รีโนเวท และบริการหลังการขายไว้ในเมนูหลัก ลูกค้าจึงเลือกบริการที่ต้องการได้ตั้งแต่หน้าแรก",
+      "Visitors can go straight to AC cleaning, renovations or after-sales support from the main menu.",
+      "เว็บไซต์บริการดูแลอาคารที่แยกเมนูล้างแอร์ รีโนเวท และบริการหลังการขายไว้บนหน้าแรก",
     ),
   },
   {
     slug: "preorder-tracker",
-    title: copy("Pre-order tracker", "เว็บเช็กสถานะพรีออเดอร์"),
+    title: copy("Usamimishop", "Usamimishop"),
     category: "web",
     status: "client",
     featured: true,
-    cover: null,
+    cover: "/project-thumbnail/usamimishop.png",
     summary: copy(
-      "I built a page where buyers can check their orders. The shop still updates the same Google Sheet it uses every day.",
-      "ผมทำเว็บให้ลูกค้าเช็กสถานะได้เอง ร้านยังอัปเดตออเดอร์ใน Google Sheets ไฟล์เดิมที่ใช้ทุกวัน",
+      "A pre-order tracker where buyers use their X handle to check order status, payment amounts and shipping batches to Thailand.",
+      "ลูกค้าใช้ชื่อบัญชี X เช็กสถานะพรีออเดอร์ ยอดชำระ และรอบส่งสินค้ากลับไทยได้ในหน้าเดียว",
     ),
   },
   {
@@ -57,8 +57,8 @@ export const PROJECTS = [
     featured: false,
     cover: "/project-thumbnail/company-website.jpg",
     summary: copy(
-      "I designed and built a homepage with two ways in. Visitors can explore insurance plans or look up a claim by its reference number.",
-      "ผมออกแบบและพัฒนาหน้าแรกให้ลูกค้าเลือกดูประกันหรือค้นหาเคลมด้วยเลขรับแจ้งเคลมได้จากหน้าเดียวกัน",
+      "A homepage demo for browsing insurance plans and looking up a claim by its reference number.",
+      "ตัวอย่างหน้าเว็บสำหรับเลือกดูแผนประกันและค้นหาเคลมด้วยเลขรับแจ้งเคลม",
     ),
   },
   {
@@ -69,8 +69,8 @@ export const PROJECTS = [
     featured: false,
     cover: "/project-thumbnail/betask.png",
     summary: copy(
-      "I combined two search fields into one and moved the appointment counts into the status filter.",
-      "ผมรวมช่องค้นหาสองจุดให้เหลือจุดเดียว แล้วย้ายจำนวนนัดแต่ละสถานะมาไว้ในตัวกรอง",
+      "A single search field replaces two competing ones. The status filter shows how many appointments match each option.",
+      "หน้าจัดการนัดหมายแบบใหม่รวมช่องค้นหาไว้จุดเดียว และแสดงจำนวนนัดแต่ละสถานะในตัวกรอง",
     ),
   },
   {
@@ -81,8 +81,8 @@ export const PROJECTS = [
     featured: false,
     cover: "/project-thumbnail/shipnity.png",
     summary: copy(
-      "I prototyped a handoff where staff prepare orders on a computer, then scan parcels and collect the courier’s signature on a phone.",
-      "ผมทำต้นแบบให้ร้านเตรียมรายการบนคอม พอขนส่งมาถึงก็ใช้มือถือสแกนพัสดุและเก็บลายเซ็นพนักงานขนส่ง",
+      "In this prototype, shop staff prepare orders on a computer, then scan parcels and collect the courier’s signature on a phone.",
+      "Prototype สำหรับร้านค้า เริ่มจากเตรียมรายการส่งบนคอมพิวเตอร์ แล้วใช้มือถือสแกนพัสดุและให้ขนส่งเซ็นรับ",
     ),
   },
   {
@@ -93,8 +93,8 @@ export const PROJECTS = [
     featured: false,
     cover: "/project-thumbnail/steelx.png",
     summary: copy(
-      "I explored light and dark layouts for a steel supplier, using product photography and oversized type to introduce each service.",
-      "ผมลองจัดหน้าสินค้าและบริการแปรรูปเหล็กทั้งธีมสว่างและมืด โดยใช้ภาพสินค้าและตัวอักษรขนาดใหญ่",
+      "Light and dark designs for a steel supplier’s website, with large product photos and a separate section for processing services.",
+      "คอนเซปต์เว็บไซต์ผู้จำหน่ายเหล็กทั้ง Light Mode และ Dark Mode ใช้ภาพขนาดใหญ่แสดงสินค้าและบริการแปรรูป",
     ),
   },
 ] as const satisfies readonly Project[];

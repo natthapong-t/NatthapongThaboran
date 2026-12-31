@@ -50,15 +50,12 @@ export const TESTIMONIALS = [
 ];
 
 export const SKILLS = [
-  { name: copy("Web", "เว็บไซต์"), tools: "Next.js, React, TypeScript, Tailwind CSS, Mantine" },
-  { name: copy("Mobile", "แอปมือถือ"), tools: "Flutter, Dart, React Native" },
-  { name: copy("Backend", "ระบบหลังบ้าน"), tools: "C#, .NET Core, PostgreSQL, SQL Server" },
+  { name: "Web", tools: "Next.js, React, TypeScript, Tailwind CSS, Mantine" },
+  { name: "Mobile", tools: "Flutter, Dart, React Native" },
+  { name: "Backend", tools: "C#, .NET Core, PostgreSQL, SQL Server" },
   {
-    name: copy("UX/UI design", "ออกแบบ UX/UI"),
-    tools: copy(
-      "Figma, user interviews, wireframes, prototyping, usability testing",
-      "Figma, สัมภาษณ์ผู้ใช้, วาดโครงหน้าจอ, ทำต้นแบบและทดสอบกับผู้ใช้",
-    ),
+    name: "UX/UI Design",
+    tools: "Figma, User Interviews, Wireframing, Prototyping, Usability Testing, A/B Testing",
   },
-  { name: copy("Deployment", "นำระบบขึ้นใช้งาน"), tools: "Git, GitLab CI/CD, Docker, Nginx, Vercel, Railway" },
+  { name: "Deployment", tools: "Git, GitLab CI/CD, Docker, Nginx, Vercel, Railway" },
 ];
