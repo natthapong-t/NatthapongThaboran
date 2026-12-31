@@ -10,9 +10,7 @@ import { trackEvent } from "@/lib/analytics";
 
 export function getStatusBadgeTone(badge: string) {
   if (
-    badge === "CAB Approved" ||
     badge === "Live Demo" ||
-    badge === "ผ่าน CAB แล้ว" ||
     badge === "ตัวอย่างระบบ"
   ) {
     return {

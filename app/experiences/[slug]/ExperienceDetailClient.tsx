@@ -35,7 +35,6 @@ const SKILL_ICONS: Record<string, string> = {
   "Vercel": "https://skillicons.dev/icons?theme=light&i=vercel",
   "Mantine": "https://svgl.app/library/mantine.svg",
   "PostgreSQL": "https://skillicons.dev/icons?theme=light&i=postgresql",
-  "MinIO": "https://cdn.simpleicons.org/minio",
   "Google Play Console": "https://cdn.simpleicons.org/googleplay",
   "Hono": "https://cdn.simpleicons.org/hono",
   "LINE OA": "https://cdn.simpleicons.org/line/06C755",

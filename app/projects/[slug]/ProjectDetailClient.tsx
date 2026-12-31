@@ -41,11 +41,7 @@ const TECH_ICONS: Record<string, string> = {
   "Harbor": "https://cdn.simpleicons.org/harbor",
   "Web Design": "/globe.svg",
   "SQL Server": "/sql-server.svg",
-  "MinIO": "https://cdn.simpleicons.org/minio",
   "Tailwind CSS": "https://skillicons.dev/icons?theme=light&i=tailwind",
-  "SAP HR Sync": "https://cdn.simpleicons.org/sap",
-  "iAuthenX SSO": "https://cdn.simpleicons.org/openid/F78C40",
-  "PDPA": "/browser.svg",
 };
 
 export default function ProjectDetailClient({ slug }: { slug: string }) {

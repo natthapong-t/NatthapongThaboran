@@ -2,6 +2,8 @@ import { notFound } from "next/navigation";
 import { PROJECTS } from "@/data/portfolio-data";
 import ProjectDetailClient from "./ProjectDetailClient";
 
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   return PROJECTS.map((project) => ({
     slug: project.slug,

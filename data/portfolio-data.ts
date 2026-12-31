@@ -135,67 +135,6 @@ export const PROJECTS: Project[] = [
     isDemo: false,
   },
   {
-    slug: "hrds-portal",
-    featured: true,
-    title: "BAAC HRDS",
-    category: "Web Development",
-    type: "Enterprise Data Service & Governance",
-    statusBadge: "CAB Approved",
-    impact: "100% End-to-End Owned • Paperless PDPA Workflow",
-    ownership:
-      "100% Sole Owner (UX/UI, Frontend, Backend, DB & Integration)",
-    summary:
-      "Enterprise HR data service and governance portal for BAAC, featuring a self-service data catalog, multi-tier approval workflows, SAP HR sync, and PDPA data destruction tracking.",
-    description:
-      "HR Data Service (HRDS) is BAAC's enterprise platform for requesting, approving, and delivering confidential human resource datasets. Designed to enforce strict data governance and PDPA compliance, the system streamlines the complete data lifecycle: self-service data catalog discovery, multi-step requisition wizards with purpose declaration, hierarchical role-based approvals (Supervisor, Department Head, and HRIS Admin), secure delivery via MinIO object storage, and automated data retention and destruction tracking.",
-    role: [
-      "Full-Stack Developer",
-      "Backend Architect",
-      "UX/UI Designer",
-    ],
-    tags: [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "C#",
-      ".NET Core",
-      "SQL Server",
-      "MinIO",
-      "Tailwind CSS",
-      "PDPA",
-      "SAP HR Sync",
-      "iAuthenX SSO",
-    ],
-    links: [],
-    image: "/project-thumbnail/hrds.png",
-    gallery: [
-      "/project-gallery/hrds/1-landing.png",
-      "/project-gallery/hrds/2-dashboard.png",
-    ],
-    problem:
-      "Requests for confidential employee records across bank branches and departments previously relied on manual paper forms and ad-hoc emails. This lacked clear auditability, had no centralized catalog of available data assets, and created compliance risks under PDPA with no automated tracking for mandatory data disposal when usage ended.",
-    solution: [
-      "Data Catalog: Self-service catalog classifying datasets into General vs. PDPA Personal Data with mandatory RoPA documentation requirements.",
-      "Multi-Tier Approval Workflow: Configured hierarchical authorization routing across supervisor endorsement, department head approval, and HRIS admin review.",
-      "Secure Delivery & MinIO Storage: Secured report delivery through encrypted MinIO object storage with time-limited signed download URLs.",
-      "Data Destruction Lifecycle: Built automated retention tracking and confirmation workflows to verify disposal of expired data in compliance with PDPA.",
-      "Enterprise Integration: Integrated with BAAC's central iAuthenX SSO and built synchronization pipelines with SAP HR raw employee master data.",
-    ],
-    process: [
-      "Requirement discovery with HR leadership and PDPA compliance officers",
-      "UX/UI design in Figma with responsive enterprise dashboards and multi-step request wizards",
-      "Database schema architecture in SQL Server using Entity Framework Core",
-      "Backend RESTful API implementation in C# .NET Core with JWT authorization and MinIO SDK",
-      "Frontend development in Next.js 16 (App Router), TypeScript, and Tailwind CSS",
-    ],
-    outcome: [
-      "Owned 100% end-to-end from UX/UI and database design to full-stack implementation and enterprise SSO/SAP integration",
-      "Successfully passed BAAC's Change Advisory Board (CAB) review and prepared for production rollout",
-      "Designed to replace manual paper-based HR data requests with a traceable, PDPA-compliant digital workflow for 20,000+ bank employees",
-    ],
-    isDemo: false,
-  },
-  {
     slug: "nayoo-wasadudee",
     featured: true,
     title: "NaYoo — Wasadu-Dee",
@@ -326,7 +265,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "whale-services-website",
-    featured: false,
+    featured: true,
     title: "Whale Services",
     category: "Web Design",
     type: "Company Profile Website",
@@ -559,13 +498,12 @@ export const EXPERIENCES: JobExperience[] = [
     location: "Bangkok, Thailand",
     image: "/company-logo/baac.jpg",
     isCurrent: true,
-    projectsCount: "02",
+    projectsCount: "01",
     description:
-      "Developing internal web and mobile applications at BAAC, including the Astaffs mobile HR app and HRDS request portal.",
+      "I design and build Astaffs, the mobile app BAAC employees use to clock in and request leave.",
     achievements: [
       "BAAC Astaffs (UX/UI & Flutter Frontend): Redesigned the outdated HR mobile app UX/UI in Figma and rebuilt the Flutter/Dart frontend for 20,000+ bank employees nationwide.",
       "BAAC Astaffs (.NET Core Microservices Migration): Architected and tested replacement C# .NET Core microservices (with GitLab CI/CD and Docker to Harbor) to succeed the unmaintained .NET Framework monolith, carefully staged around daily attendance architecture.",
-      "HRDS (100% Owned Enterprise Product): Designed and built the full-stack HR Data Service portal (Next.js, TypeScript, C# .NET Core, SQL Server, MinIO, iAuthenX SSO, SAP HR Sync) from scratch — passed CAB approval ahead of production rollout.",
     ],
     metrics: [{ value: "20,000+", label: "EMPLOYEES SERVED" }],
     skills: [
@@ -576,12 +514,11 @@ export const EXPERIENCES: JobExperience[] = [
       "Next.js",
       "TypeScript",
       "SQL Server",
-      "MinIO",
       "GitLab CI/CD",
       "Docker",
     ],
     stackCaption:
-      "Technologies used for Astaffs mobile app and HRDS web portal.",
+      "Tools used to build Astaffs.",
   },
   {
     slug: "fastwork",

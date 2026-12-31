@@ -42,7 +42,7 @@ export const UI_TRANSLATIONS = {
       title: "Featured Projects",
       subtitle: "A collection of projects I've worked on.",
       seeAll: "all projects",
-      viewAllCta: "Explore all 8 projects (incl. UX Redesigns & Case Studies)",
+      viewAllCta: `View all ${PROJECTS.length} projects`,
       viewProjects: "View Projects",
       backHome: "Back to Home",
       filterAll: "All",
@@ -168,7 +168,7 @@ export const UI_TRANSLATIONS = {
       title: "ผลงานเด่น",
       subtitle: "รวมผลงานและระบบที่เคยพัฒนาและออกแบบ",
       seeAll: "ดูโปรเจกต์ทั้งหมด",
-      viewAllCta: "ดูผลงานทั้งหมด 8 ชิ้น (รวม UX Redesign & Case Study)",
+      viewAllCta: `ดูผลงานทั้งหมด ${PROJECTS.length} ชิ้น`,
       viewProjects: "ดูผลงานทั้งหมด",
       backHome: "กลับสู่หน้าแรก",
       filterAll: "ทั้งหมด",
@@ -313,44 +313,6 @@ export const PROJECTS_TH: Record<string, Partial<Project>> = {
     outcome: [
       "แอป Flutter โฉมใหม่ออกใช้งานจริงแล้วสำหรับพนักงานธนาคารกว่า 20,000 คนทั่วประเทศ",
       "พัฒนาและทดสอบ .NET Core Microservices ร่วมกับตัวแอปเรียบร้อยแล้ว อยู่ระหว่างเตรียมเปลี่ยนผ่านจากระบบเดิมอย่างปลอดภัยต่อระบบลงเวลาประจำวัน",
-    ],
-  },
-  "hrds-portal": {
-    category: "พัฒนาเว็บไซต์",
-    statusBadge: "ผ่าน CAB แล้ว",
-    type: "ระบบบริการข้อมูลและกำกับดูแลข้อมูล HR ระดับองค์กร",
-    impact: "รับผิดชอบ 100% ตั้งแต่ต้นจนจบ • Workflow ไร้กระดาษตาม PDPA",
-    ownership:
-      "เจ้าของโปรเจกต์ 100% (UX/UI, Frontend, Backend, DB & Integration)",
-    summary:
-      "พอร์ทัลบริการและกำกับดูแลข้อมูลทรัพยากรบุคคลสำหรับ ธ.ก.ส. มีระบบ Data Catalog, กระบวนการอนุมัติตามลำดับขั้น, ซิงค์ข้อมูล SAP HR และระบบติดตามการทำลายข้อมูลตาม PDPA",
-    description:
-      "HR Data Service (HRDS) คือแพลตฟอร์มระดับองค์กรของ ธ.ก.ส. สำหรับขอใช้ อนุมัติ และจัดส่งชุดข้อมูล HR ภายใต้การปฏิบัติตาม พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล (PDPA) อย่างเคร่งครัด ครอบคลุมตั้งแต่การค้นหาข้อมูลใน Catalog, ขั้นตอนการขอข้อมูลพร้อมระบุวัตถุประสงค์, ลำดับการอนุมัติตามสายงาน (ผู้บังคับบัญชา, ผู้อำนวยการฝ่าย, ผู้ดูแล HRIS), การจัดส่งไฟล์ที่ปลอดภัยผ่าน MinIO และการติดตามการทำลายข้อมูลเมื่อหมดอายุ",
-    role: [
-      "Full-Stack Developer (นักพัฒนาฟูลสแต็ก)",
-      "Backend Architect (ผู้ออกแบบสถาปัตยกรรมหลังบ้าน)",
-      "UX/UI Designer (ผู้ออกแบบ UX/UI)",
-    ],
-    problem:
-      "การขอข้อมูลพนักงานเพื่อใช้งานข้ามฝ่ายและสาขาเดิมใช้เอกสารกระดาษและอีเมล ทำให้ขาดการตรวจสอบ ไม่มีแคตตาล็อกข้อมูลส่วนกลาง และเสี่ยงต่อการผิดกฎหมาย PDPA เนื่องจากไม่มีการติดตามการทำลายข้อมูลเมื่อครบกำหนด",
-    solution: [
-      "Data Catalog: ระบบค้นหาชุดข้อมูล แบ่งประเภทข้อมูลทั่วไปกับข้อมูลส่วนบุคคล PDPA พร้อมระบุวัตถุประสงค์ RoPA",
-      "Multi-Tier Approval: ขั้นตอนการอนุมัติตามสายงาน (ผู้บังคับบัญชา, ผู้อำนวยการฝ่าย, ผู้ดูแล HRIS)",
-      "Secure Delivery: จัดส่งไฟล์รายงานผ่าน MinIO Object Storage เข้ารหัส พร้อม Signed URL ที่มีอายุจำกัด",
-      "Data Destruction: ระบบติดตามและยืนยันการทำลายข้อมูลหลังสิ้นสุดการใช้งานตาม PDPA",
-      "Enterprise Integration: เชื่อมต่อ SSO iAuthenX ของธนาคาร และซิงค์ข้อมูลพนักงานจาก SAP HR",
-    ],
-    process: [
-      "ค้นหาและวิเคราะห์ความต้องการร่วมกับผู้บริหารฝ่าย HR และเจ้าหน้าที่คุ้มครองข้อมูลส่วนบุคคล",
-      "ออกแบบ UX/UI ใน Figma ทั้งแดชบอร์ดระดับองค์กรและวิซาร์ดการขอข้อมูลหลายขั้นตอน",
-      "ออกแบบสถาปัตยกรรมฐานข้อมูลใน SQL Server ผ่าน Entity Framework Core",
-      "พัฒนาระบบ Backend RESTful API ด้วย C# .NET Core ร่วมกับ JWT Authorization และ MinIO SDK",
-      "พัฒนา Frontend ด้วย Next.js, TypeScript และ Tailwind CSS",
-    ],
-    outcome: [
-      "รับผิดชอบออกแบบและพัฒนาครบ 100% ด้วยตนเอง ทั้ง UX/UI, ฐานข้อมูล, Full-stack และการเชื่อมต่อ SSO/SAP",
-      "ผ่านการพิจารณาจากคณะกรรมการเปลี่ยนแปลงระบบ (CAB) ของธนาคารแล้ว และเตรียมพร้อมสำหรับขึ้นระบบจริง (Production Rollout)",
-      "วางโครงสร้างเพื่อเปลี่ยนกระบวนการขอข้อมูลกระดาษเป็นระบบดิจิทัลที่ตรวจสอบได้ตาม PDPA สำหรับพนักงานกว่า 20,000 คน",
     ],
   },
   "nayoo-wasadudee": {
@@ -565,14 +527,13 @@ export const EXPERIENCES_TH: Record<string, Partial<JobExperience>> = {
   baac: {
     role: "Software Developer (นักพัฒนาซอฟต์แวร์)",
     description:
-      "พัฒนาเว็บและแอปพลิเคชันมือถือภายใน ธ.ก.ส. ได้แก่ แอปพลิเคชันมือถือ Astaffs และระบบขอใช้ข้อมูล HRDS",
+      "ออกแบบและพัฒนา Astaffs แอปที่พนักงาน ธ.ก.ส. ใช้ลงเวลาและยื่นลา",
     achievements: [
       "BAAC Astaffs (UX/UI & Flutter Frontend): ออกแบบ UX/UI แอปพลิเคชัน HR บนมือถือใหม่ทั้งหมดใน Figma และพัฒนาฝั่ง Flutter/Dart ใหม่สำหรับพนักงานกว่า 20,000 คนทั่วประเทศ",
       "BAAC Astaffs (.NET Core Microservices): พัฒนาและทดสอบ Backend Microservices ด้วย C# .NET Core พร้อมระบบ GitLab CI/CD และ Docker ขึ้นสู่ Harbor registry เพื่อทดแทนระบบ .NET Framework Monolith เดิม โดยเตรียมสลับขึ้นระบบจริงอย่างรอบคอบตามสถาปัตยกรรมการลงเวลาประจำวัน",
-      "HRDS (เจ้าของระบบ 100%): ออกแบบ UX/UI และพัฒนาเว็บพอร์ทัลบริการข้อมูล HR ทั้ง Frontend (Next.js/TypeScript) และ Backend (C# .NET Core, SQL Server, MinIO, iAuthenX SSO, SAP HR Sync) จนผ่านการอนุมัติจากคณะกรรมการ CAB แล้ว",
     ],
     stackCaption:
-      "เทคโนโลยีที่ใช้ในการพัฒนาแอปพลิเคชันมือถือ Astaffs และเว็บพอร์ทัล HRDS",
+      "เครื่องมือที่ใช้พัฒนา Astaffs",
   },
   fastwork: {
     role: "Independent UX/UI Designer & Web Developer",
